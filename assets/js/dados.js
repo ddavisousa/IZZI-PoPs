@@ -9,7 +9,7 @@ window.DADOS_OPERACIONAIS = {
     "versao": "Protótipo consolidado · revisão documental pendente",
     "qtd_pdfs": 16,
     "qtd_fontes": 17,
-    "qtd_etapas": 21,
+    "qtd_etapas": 22,
     "aviso": "Ferramenta de consulta e simulação local; não registra clientes, não compartilha status e não substitui os sistemas oficiais."
   },
   "etapas": [
@@ -379,7 +379,7 @@ Sugiro que a reunião aconteça no (dia da semana), (dia) de (mês), às
         "Acessar o Gestta e clicar em “Nova tarefa” na barra lateral.",
         "Identificar a origem do cliente verificando se a empresa está em transição de outra contabilidade para a IZZI ou se foi constituída pela IZZI.",
         "Em cada tarefa, no campo “Cliente”, informar o código de identificação, selecionar a empresa e conferir os dados.",
-        "Para cliente constituído na IZZI, selecionar o modelo “Processo de entrada - Criação do CNPJ na Izzi” e criar apenas uma tarefa.",
+        "Para cliente constituído na IZZI, selecionar o modelo “Processo de entrada - Criação do CNPJ na IZZI” e criar apenas uma tarefa.",
         "Para cliente em processo de transição, selecionar os modelos de entrada correspondentes e criar três tarefas separadas: uma para Fiscal, uma para DP e uma para CS.",
         "Salvar as tarefas e conferir se cada uma ficou vinculada ao cliente e ao departamento correto."
       ],
@@ -499,7 +499,7 @@ Sugiro que a reunião aconteça no (dia da semana), (dia) de (mês), às
     {
       "id": "certificado_conferencia",
       "numero": "2.1",
-      "titulo": "Conferir disponibilidade e validade do certificado digital",
+      "titulo": "Localizar e salvar o certificado digital da empresa",
       "grupo": "acessos",
       "resumo": "Identificar se a IZZI possui certificado utilizável antes de executar procurações.",
       "sistema": "Documentação interna / Slack / Jornada do Cliente",
@@ -514,20 +514,20 @@ Sugiro que a reunião aconteça no (dia da semana), (dia) de (mês), às
         "Cliente cadastrado; acesso autorizado à documentação."
       ],
       "passos": [
-        "Consultar a documentação para verificar se a IZZI já possui o certificado digital do cliente.",
-        "Conferir se o certificado corresponde ao CNPJ do cliente e verificar sua validade.",
-        "Se o certificado estiver ausente, vencido ou pertencer a outra empresa, registrar a pendência e solicitar a regularização pelo Slack.",
-        "Manter o arquivo e as credenciais em ambiente aprovado, com acesso restrito a pessoas autorizadas.",
-        "Após confirmar a validade e o CNPJ do certificado, atualizar o campo “Certificado Digital” da planilha Jornada do Cliente para “OK”.",
-        "Com o certificado válido, seguir para as procurações conforme as permissões e a prioridade operacional."
+        "Consultar a documentação no sistema da IZZI para verificar se já possuímos o certificado digital da empresa.",
+        "Caso o certificado não esteja no sistema, consultar o Slack e o Messenger.",
+        {
+          "instrucao": "Verificar nesses canais se o certificado digital foi enviado e seguir a orientação correspondente:",
+          "itens": [
+            "Se encontrar o certificado: salvá-lo na pasta do CS no Drive.",
+            "Se não encontrar o certificado: solicitá-lo ao cliente e, após o recebimento, salvá-lo na pasta do CS no Drive."
+          ]
+        }
       ],
       "decisoes": [
         "Se RFB/DET aguardarem autenticação gov.br, adiantar SEFAZ/Agência Net para clientes do DF e Conectividade Social, quando aplicável e autorizada."
       ],
-      "alertas": [
-        "Recebimento do arquivo não comprova sua validade nem sua usabilidade. Não guardar senhas em campos comuns do Notion ou planilhas.",
-        "Para verificar a validade do certificado digital: pressione a tecla Windows, pesquise “Opções da Internet” e abra “Conteúdo” → “Certificados”. A janela mostra as datas de validade dos certificados disponíveis. Confira também se o certificado pertence ao CNPJ do cliente."
-      ],
+      "alertas": [],
       "conclusao": "Certificado conferido, status atualizado e pendências documentadas; nenhum dado sensível incluído no painel.",
       "registros": "Jornada do Cliente, registro da pendência e repositório autorizado.",
       "dependencias": [
@@ -541,7 +541,7 @@ Sugiro que a reunião aconteça no (dia da semana), (dia) de (mês), às
     {
       "id": "certificado_instalacao",
       "numero": "2.2",
-      "titulo": "Instalar certificado digital na máquina",
+      "titulo": "Instalar certificado digital no computador",
       "grupo": "acessos",
       "resumo": "Orientação para importação local do certificado em ambiente autorizado.",
       "sistema": "Sistema operacional / gerenciador de certificados",
@@ -557,14 +557,19 @@ Sugiro que a reunião aconteça no (dia da semana), (dia) de (mês), às
         "Colaborador e equipamento autorizados para o uso do certificado."
       ],
       "passos": [
-        "Localizar o certificado digital válido disponibilizado para o procedimento.",
-        "Baixar o arquivo somente no ambiente autorizado.",
-        "Abrir o arquivo com duplo clique para iniciar o assistente de instalação.",
-        "Selecionar “Usuário Atual” e “Avançar”; avançar na tela seguinte.",
-        "Informar a senha do certificado sem registrá-la nos documentos operacionais.",
-        "No procedimento antigo existe a opção “Exibir Senha”; avaliar sua necessidade e evitar exposição desnecessária.",
-        "Selecionar automaticamente o repositório de certificados e avançar.",
-        "Clicar em “Concluir” e “OK”; conferir que o certificado ficou disponível para a operação autorizada."
+        "Abrir o arquivo do certificado digital.",
+        "Clicar em “Avançar”.",
+        "No campo “Nome do arquivo”, localizar a senha de instalação informada no nome do arquivo e copiá-la.",
+        "Colar a senha no campo “Senha”.",
+        {
+          "instrucao": "Marcar as seguintes opções de importação:",
+          "itens": [
+            "“Habilitar proteção de chaves privadas fortes. Se habilitar essa opção, você será avisado sempre que a chave privada for usada por um aplicativo.”",
+            "“Proteger a chave privada usando a segurança virtualizada (Não exportável).”"
+          ]
+        },
+        "Clicar em “Avançar” e, na tela seguinte, clicar novamente em “Avançar”.",
+        "Clicar em “Concluir” e permitir a instalação."
       ],
       "alertas": [
       ],
@@ -572,6 +577,36 @@ Sugiro que a reunião aconteça no (dia da semana), (dia) de (mês), às
       "dependencias": [
         "certificado_conferencia"
       ],
+      "paralelo": []
+    },
+    {
+      "id": "certificado_validade",
+      "numero": "2.3",
+      "titulo": "Verificar a validade do certificado digital",
+      "grupo": "acessos",
+      "resumo": "Conferir o prazo de validade do certificado instalado e confirmar se pertence ao CNPJ do cliente.",
+      "sistema": "Windows / Opções da Internet",
+      "fontes": ["certificado"],
+      "etiquetas": ["Conferência"],
+      "pre": [
+        "Certificado digital instalado no computador.",
+        "Cartão CNPJ do cliente disponível para conferência."
+      ],
+      "passos": [
+        "Pressionar a tecla Windows no teclado.",
+        "Digitar “Opções da Internet” na pesquisa.",
+        "Clicar em “Opções da Internet” para abrir a janela.",
+        "Selecionar a aba “Conteúdo”.",
+        "Clicar no botão “Certificados”.",
+        "Na janela aberta, localizar o certificado digital da empresa do cliente na lista.",
+        "Conferir a coluna “Data de validade” do certificado selecionado.",
+        "Dar dois cliques no certificado para abrir suas informações.",
+      ],
+      "alertas": [
+        "Se o certificado estiver vencido ou pertencer a outro CNPJ, solicitar a regularização ao responsável. (Paralegal)"
+      ],
+      "conclusao": "Período de validade conferido e CNPJ do certificado confirmado como pertencente ao cliente, ou pendência registrada para regularização.",
+      "dependencias": ["certificado_instalacao"],
       "paralelo": []
     },
     {
@@ -656,11 +691,11 @@ Sugiro que a reunião aconteça no (dia da semana), (dia) de (mês), às
         "Informar e confirmar o e-mail do DP (dp@izzicontabil.com.br).",
         "Selecionar todos os poderes do DET, do FGTS Digital e do Processo Eletrônico Administrativo Trabalhista. No FGTS Digital, conferir se “Bloqueio e Estorno”, “Parcelamento” e “Gestão do Histórico” estão selecionados.",
         "No campo “Data Final”, informar a data correspondente a cinco anos contados a partir de ontem.",
-        "Clicar em “Avançar”, conferir os dados da procuração e selecionar “Assinar”.",
-        "Na janela que abrir, clicar em “Permitir”.",
-        "Na faixa vermelha de aviso, clicar no link azul “aqui”.",
-        "Na nova página, clicar em “endereço com certificado do Assinador Serpro”.",
-        "Selecionar “Avançadas” e clicar em “Ir para 127.0.0.1 (não seguro)”.",
+        { "critico": true, "instrucao": "Clicar em “Avançar”, conferir os dados da procuração e selecionar “Assinar”." },
+        { "critico": true, "instrucao": "Na janela que abrir, clicar em “Permitir”." },
+        { "critico": true, "instrucao": "Na faixa vermelha de aviso, clicar no link azul “aqui”." },
+        { "critico": true, "instrucao": "Na nova página, clicar em “endereço com certificado do Assinador Serpro”." },
+        { "critico": true, "instrucao": "Selecionar “Avançadas” e clicar em “Ir para 127.0.0.1 (não seguro)”." },
         "Voltar à janela do SPE e clicar novamente em “Assinar”.",
         "Na janela de seleção, escolher o certificado digital do cliente e clicar em “Selecionar”.",
         "Confirmar que a assinatura foi concluída e baixar a procuração.",
@@ -1204,19 +1239,19 @@ Sugiro que a reunião aconteça no (dia da semana), (dia) de (mês), às
       "paginas": [
         {
           "numero": 1,
-          "texto": "izzi \nInteligência \nTributária \n \n \nPOP - PROCEDIMENTO OPERACIONAL PADRÃO \n \nE aí, CS! \nPrecisamos liberar o acesso do nosso time Fiscal às informações fiscais de um cliente do \nDistrito Federal? Nesse caso, será necessário realizar o cadastro da procuração \nEletrônica no Agência Net/SEFAZ. \nPara facilitar esse processo, preparamos este passo a passo com todas as etapas \nnecessárias, desde a conferência do Certificado Digital até o correto armazenamento da \nprocuração na pasta do cliente. \nVamos começar?       \n \n   1. Responsáveis \nO procedimento poderá ser realizado por: \n●      Analistas de CS \n●      Assistentes de CS \n \n \n     2. Pré-requisitos \nAntes de iniciar o cadastro, certifique-se de que você possui: \n●      Certificado Digital válido do CNPJ do cliente; \n●        CNPJ do cliente; \n●      CF/DF do cliente. \n⚠Atenção \nPara realizar o procedimento, utilize sempre uma aba de Navegação Anônima. \n \nEssa prática ajuda a evitar conflitos com certificados ou acessos de outras empresas que \npossam estar vinculados ao navegador \n \n3. Cadastro da Procuração no Agência Net/SEFAZ \n      Gatilho do processo "
+          "texto": "IZZI \nInteligência \nTributária \n \n \nPOP - PROCEDIMENTO OPERACIONAL PADRÃO \n \nE aí, CS! \nPrecisamos liberar o acesso do nosso time Fiscal às informações fiscais de um cliente do \nDistrito Federal? Nesse caso, será necessário realizar o cadastro da procuração \nEletrônica no Agência Net/SEFAZ. \nPara facilitar esse processo, preparamos este passo a passo com todas as etapas \nnecessárias, desde a conferência do Certificado Digital até o correto armazenamento da \nprocuração na pasta do cliente. \nVamos começar?       \n \n   1. Responsáveis \nO procedimento poderá ser realizado por: \n●      Analistas de CS \n●      Assistentes de CS \n \n \n     2. Pré-requisitos \nAntes de iniciar o cadastro, certifique-se de que você possui: \n●      Certificado Digital válido do CNPJ do cliente; \n●        CNPJ do cliente; \n●      CF/DF do cliente. \n⚠Atenção \nPara realizar o procedimento, utilize sempre uma aba de Navegação Anônima. \n \nEssa prática ajuda a evitar conflitos com certificados ou acessos de outras empresas que \npossam estar vinculados ao navegador \n \n3. Cadastro da Procuração no Agência Net/SEFAZ \n      Gatilho do processo "
         },
         {
           "numero": 2,
-          "texto": "izzi \nInteligência \nTributária \n \n \nRecebimento do Certificado Digital válido do cliente. \n \nApós confirmar o recebimento do certificado, siga as etapas abaixo. \n \n1 - Acesso ao sistema \n \n● Abra uma janela de Navegação Anônima. \n●  Acesse o portal Agência Net/SEFAZ: Agenci@Net \n● Selecione o Certificado Digital correspondente ao cliente. \n \n2 - Início do cadastro \n \nApós acessar o sistema: \n \n1. Clique em Serviços. \n2. Selecione Procuração Eletrônica. \n3. Clique em Cadastrar Procuração Eletrônica. \n4. Em “Tipo da Procuração”, selecione “Para terceiros”. \n5. Informe o CF/DF do cliente. \n6. Clique em “Consultar”. \n7. Informe o telefone do cliente. \n8. Clique em “Avançar”. \n \n \n4. Preenchimento dos dados do procurador \nNesta etapa, serão informados os dados da IZZI Contabilidade, que receberá a \nprocuração. \nPreencha os campos conforme abaixo: \n \nCNPJ: \n30.182.037/0001-49 \n \nCRC – Certificado de Registro: \nDF-002924/O \n \nNome/Razão Social: \nIZZI CONTABILIDADE LTDA \n \nEndereço: \nQ SIG QUADRA 4 LOTE 75 BLOCO C SALA 09 E 10 EDIF CAPITAL FINANCIAL CENTER \n \nBairro: \nZONA INDUSTRIAL \n \nCidade: \nBRASÍLIA "
+          "texto": "IZZI \nInteligência \nTributária \n \n \nRecebimento do Certificado Digital válido do cliente. \n \nApós confirmar o recebimento do certificado, siga as etapas abaixo. \n \n1 - Acesso ao sistema \n \n● Abra uma janela de Navegação Anônima. \n●  Acesse o portal Agência Net/SEFAZ: Agenci@Net \n● Selecione o Certificado Digital correspondente ao cliente. \n \n2 - Início do cadastro \n \nApós acessar o sistema: \n \n1. Clique em Serviços. \n2. Selecione Procuração Eletrônica. \n3. Clique em Cadastrar Procuração Eletrônica. \n4. Em “Tipo da Procuração”, selecione “Para terceiros”. \n5. Informe o CF/DF do cliente. \n6. Clique em “Consultar”. \n7. Informe o telefone do cliente. \n8. Clique em “Avançar”. \n \n \n4. Preenchimento dos dados do procurador \nNesta etapa, serão informados os dados da IZZI Contabilidade, que receberá a \nprocuração. \nPreencha os campos conforme abaixo: \n \nCNPJ: \n30.182.037/0001-49 \n \nCRC – Certificado de Registro: \nDF-002924/O \n \nNome/Razão Social: \nIZZI CONTABILIDADE LTDA \n \nEndereço: \nQ SIG QUADRA 4 LOTE 75 BLOCO C SALA 09 E 10 EDIF CAPITAL FINANCIAL CENTER \n \nBairro: \nZONA INDUSTRIAL \n \nCidade: \nBRASÍLIA "
         },
         {
           "numero": 3,
-          "texto": "izzi \nInteligência \nTributária \n \n \nUF: \nDF \n \nCEP: \n70.610-440 \n \nTelefone: \n61 98551-7792 \n \nE-mail: \ncontato@izzicontabil.com.br \n \n🔎 Após o preenchimento \nAntes de avançar, realize uma conferência completa dos dados. \nEstando todas as informações corretas, clique em “Avançar”. \n⚠ Importante: qualquer divergência nos dados cadastrais deve ser verificada \nantes da conclusão da procuração. \n \n \n5. Seleção dos poderes \nNa etapa “Poderes ao Outorgado/Procurador”: \n \n1. Clique em “Selecionar todos os poderes”. \n2. Ao final da página, selecione a opção “Indeterminada”. \n3. Faça uma última conferência das informações. \n4. Prossiga para a conclusão do cadastro. \n \n \n6. Conclusão do cadastro \nPara finalizar a procuração: \n \n1. Clique em “Salvar”. \n2. Caso o navegador solicite autorização para abertura de pop-up, permita. \n3. Clique novamente em “Salvar”. \n4. Em seguida, selecione “Imprimir”. \n5. Realize o download da procuração. \n \n \n7. Organização do documento \nApós realizar o download, renomeie o arquivo utilizando o padrão: \n \nProcuração SEFAZ - Nome do Cliente "
+          "texto": "IZZI \nInteligência \nTributária \n \n \nUF: \nDF \n \nCEP: \n70.610-440 \n \nTelefone: \n61 98551-7792 \n \nE-mail: \ncontato@izzicontabil.com.br \n \n🔎 Após o preenchimento \nAntes de avançar, realize uma conferência completa dos dados. \nEstando todas as informações corretas, clique em “Avançar”. \n⚠ Importante: qualquer divergência nos dados cadastrais deve ser verificada \nantes da conclusão da procuração. \n \n \n5. Seleção dos poderes \nNa etapa “Poderes ao Outorgado/Procurador”: \n \n1. Clique em “Selecionar todos os poderes”. \n2. Ao final da página, selecione a opção “Indeterminada”. \n3. Faça uma última conferência das informações. \n4. Prossiga para a conclusão do cadastro. \n \n \n6. Conclusão do cadastro \nPara finalizar a procuração: \n \n1. Clique em “Salvar”. \n2. Caso o navegador solicite autorização para abertura de pop-up, permita. \n3. Clique novamente em “Salvar”. \n4. Em seguida, selecione “Imprimir”. \n5. Realize o download da procuração. \n \n \n7. Organização do documento \nApós realizar o download, renomeie o arquivo utilizando o padrão: \n \nProcuração SEFAZ - Nome do Cliente "
         },
         {
           "numero": 4,
-          "texto": "izzi \nInteligência \nTributária \n \n \nNa sequência, armazene o documento em: \n   Documentação Base → SEFAZ → Pasta do Cliente \n⚠Ponto de atenção: O padrão de nomenclatura e o local de armazenamento \ndevem ser respeitados em todos os processos. \n \nEssa organização garante que o documento possa ser localizado posteriormente pelo \nCS ou pelas demais equipes envolvidas no atendimento. \n \n \nFinalizando, CS! \nEm caso de dúvida ou inconsistência, alinhe com o responsável antes de prosseguir. Assim, \nevitamos retrabalho e mantemos o processo organizado.               \n "
+          "texto": "IZZI \nInteligência \nTributária \n \n \nNa sequência, armazene o documento em: \n   Documentação Base → SEFAZ → Pasta do Cliente \n⚠Ponto de atenção: O padrão de nomenclatura e o local de armazenamento \ndevem ser respeitados em todos os processos. \n \nEssa organização garante que o documento possa ser localizado posteriormente pelo \nCS ou pelas demais equipes envolvidas no atendimento. \n \n \nFinalizando, CS! \nEm caso de dúvida ou inconsistência, alinhe com o responsável antes de prosseguir. Assim, \nevitamos retrabalho e mantemos o processo organizado.               \n "
         }
       ],
       "quantidade_paginas": 4,

@@ -243,6 +243,7 @@ async function copiar_procuradora(botao) {
  */
 function renderizar_passo(passo) {
   if (typeof passo === 'string') return `<li>${escapar_html(passo)}</li>`;
+  if (passo.critico) return `<li>${escapar_html(passo.instrucao)} <small title="Seguir exatamente a sequência e as opções indicadas." style="color: #9a6700; font-weight: 600; white-space: nowrap;">• Atenção</small></li>`;
 
   if (passo.pdfs?.length || passo.pdf) {
     const pdfs = passo.pdfs || [{ arquivo: passo.pdf, rotulo: passo.rotulo_pdf || 'Abrir PDF' }];
@@ -519,7 +520,7 @@ function indexarCentral() {
     );
   }
 
-  for (const [painel, secao] of [['visao', 'Visão geral'], ['regras', 'Regras e pendências']]) {
+  for (const [painel, secao] of [['visao', 'Visão geral'], ['regras', 'Informações']]) {
     const bloco = document.getElementById('painel_' + painel);
     for (const [i, el] of Array.from(bloco.querySelectorAll('.fase,.cartao,.painel_texto,.pendencia')).entries()) {
       el.id = 'busca_' + painel + '_' + i;
@@ -722,10 +723,6 @@ function iniciar() {
   preencher_etapas();
   preencher_fontes();
 
-  document.getElementById('qtd_pendencias').textContent = dados_operacionais.pendencias.length;
-  document.getElementById('lista_pendencias').innerHTML = dados_operacionais.pendencias
-    .map((p, indice) => `<div class="pendencia"><h3>${String(indice + 1).padStart(2, '0')} · ${escapar_html(p.titulo)}</h3><p>${escapar_html(p.detalhe)}</p></div>`)
-    .join('');
 
   // Delegação global de cliques para botões de cópia, menu, fases, links internos e expandir/recolher
   document.addEventListener('click', ev => {

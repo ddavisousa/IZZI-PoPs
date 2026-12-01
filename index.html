@@ -30,7 +30,7 @@
     <!-- Barra lateral fixa com a logomarca e o menu de navegação entre painéis -->
     <aside class="sidebar" aria-label="Navegação principal">
       <div class="marca">
-        <img class="logotipo" src="assets/img/izzi-logo.png" alt="Izzi Inteligência Tributária">
+        <img class="logotipo" src="assets/img/izzi-logo.png" alt="IZZI Inteligência Tributária">
         <p>CENTRAL DE PROCESSOS</p>
       </div>
 
@@ -90,7 +90,7 @@
           <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16">
             <path d="M3 14V2q2.5-1 5 .4t5-.1v7q-2.5 1.4-5 .1T3 9" />
           </svg>
-          Regras e pendências
+          Informações
         </button>
         <button type="button" data-painel="fontes">
           <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16">
@@ -282,35 +282,72 @@
         <div class="etapas" id="etapas_conferencia"></div>
       </section>
 
-      <!-- PAINEL: Regras gerais e pendências de definição interna -->
-      <section id="painel_regras" class="painel" aria-label="Regras gerais e pendências">
+      <!-- PAINEL: Informações -->
+      <section id="painel_regras" class="painel" aria-label="Informações">
         <div class="secao_titulo">
-          <h2>Regras gerais e decisões pendentes</h2>
-          <p>Conflitos documentais apresentados sem solução arbitrária</p>
+          <h2>Informações</h2>
         </div>
-        <div class="painel_texto">
-          <h2>Regras de trabalho extraídas do material</h2>
+        <article class="painel_texto" aria-labelledby="titulo_ecac">
+          <h2 id="titulo_ecac">O que é o e-CAC?</h2>
+          <p>O <strong>e-CAC (Centro Virtual de Atendimento ao Contribuinte)</strong> é o portal online da Receita Federal do Brasil que permite a pessoas físicas e jurídicas consultar sua situação fiscal e realizar serviços tributários pela internet, sem precisar ir a uma unidade física.</p>
+          <h3>Principais funções</h3>
           <ul>
-            <li><strong>Prazo:</strong> priorizar ações internas dentro de 24 horas a partir da Comunicação de Entrada.
-              A contagem em horas corridas ou úteis não foi definida.</li>
-            <li><strong>Ordem:</strong> RFB e DET/FGTS são priorizadas. Se a verificação gov.br bloquear, adiante
-              Agência Net/SEFAZ-DF e Conectividade, quando aplicáveis.</li>
-            <li><strong>Verificação gov.br:</strong> solicitar confirmação adicional somente se o portal exigir. Não
-              arquivar códigos, senhas ou códigos de recuperação.</li>
-            <li><strong>Procurações:</strong> conferir a existência de autorizações anteriores, os poderes concedidos e
-              a validade. Nunca apagar ou substituir sem autorização.</li>
-            <li><strong>SEFAZ-DF:</strong> procedimento Agência Net aplica-se aos clientes do Distrito Federal; para
-              outras UFs não há passo a passo completo nos arquivos.</li>
-            <li><strong>Atividades:</strong> marcar “OK” somente depois de confirmar execução e evidência aplicável.
-              “Impedimento” não significa conclusão.</li>
+            <li><strong>Declarações e malha fina:</strong> acompanhar o processamento da declaração do Imposto de Renda, consultar pendências e emitir recibos e extratos.</li>
+            <li><strong>Débitos e regularização:</strong> verificar pendências fiscais, solicitar ou acompanhar parcelamentos e emitir guias de pagamento, como o DARF.</li>
+            <li><strong>Comunicação e processos:</strong> ler mensagens oficiais na caixa postal, acompanhar processos e consultar informações sobre a situação fiscal.</li>
+            <li><strong>Procurações e obrigações:</strong> cadastrar e consultar procurações eletrônicas e acessar serviços relacionados a obrigações tributárias, como a DCTFWeb.</li>
           </ul>
-        </div>
-        <div class="secao_titulo">
-          <h2>Pendências de definição interna</h2>
-          <p><span id="qtd_pendencias"></span> pontos mapeados</p>
-        </div>
-        <!-- Preenchido dinamicamente pelo JS com base em dados_operacionais.pendencias -->
-        <div id="lista_pendencias"></div>
+          <h3 id="titulo_ecac_cs">Como o time CS utiliza o e-CAC?</h3>
+          <p>O time de Sucesso do Cliente (CS) utiliza o e-CAC para realizar as autorizações de acesso necessárias à atuação da IZZI em nome da empresa do cliente. Por meio dessas autorizações, a empresa concede à IZZI permissão para acessar os serviços autorizados, consultar informações e emitir os documentos necessários à execução dos serviços contratados.</p>
+          <p>O CS também realiza autorizações para empresas terceiras contratadas pelo cliente. Por exemplo, quando o cliente contrata uma empresa de segurança do trabalho, o time providencia as permissões necessárias para que essa prestadora possa executar suas atividades nos serviços abrangidos pela autorização.</p>
+          <p>Em cada caso, o CS deve conferir a empresa do cliente, o CNPJ de quem receberá a autorização, os serviços a serem liberados e o prazo de validade, conforme a contratação e a orientação do responsável. Após a conclusão, deve salvar o comprovante e atualizar os controles de acompanhamento.</p>
+          <p>Acesso ao sistema: <a href="https://cav.receita.fazenda.gov.br/autenticacao/login" target="_blank" rel="noopener noreferrer">cav.receita.fazenda.gov.br</a>.</p>
+        </article>
+        <article class="painel_texto" aria-labelledby="titulo_spe">
+          <h2 id="titulo_spe">O que é o SPE?</h2>
+          <p>O <strong>SPE (Sistema de Procuração Eletrônica)</strong> permite que o empregador autorize uma pessoa ou empresa a representá-lo nos serviços do <strong>FGTS Digital</strong> e do <strong>Domicílio Eletrônico Trabalhista (DET)</strong>. A procuração define quem poderá atuar, quais serviços estarão disponíveis e por quanto tempo a autorização será válida.</p>
+          <h3>Principais funções</h3>
+          <ul>
+            <li><strong>Criar procurações:</strong> conceder poderes a uma pessoa física ou jurídica para atuar em nome do empregador.</li>
+            <li><strong>Definir serviços e validade:</strong> selecionar os serviços autorizados e o período de vigência da procuração.</li>
+            <li><strong>Gerenciar autorizações:</strong> consultar procurações concedidas e recebidas, incluir serviços, prorrogar a vigência ou revogar poderes, conforme as opções disponíveis.</li>
+            <li><strong>Substabelecer poderes:</strong> permitir que o procurador repasse os poderes recebidos a outro representante, somente quando houver autorização do empregador.</li>
+          </ul>
+          <h3>Como o time CS utiliza o SPE?</h3>
+          <p>No processo de entrada do cliente, o CS utiliza o SPE para providenciar a procuração que autoriza a IZZI a atuar no FGTS Digital e no DET. Essa liberação permite que as equipes responsáveis executem os serviços autorizados em nome do cliente.</p>
+          <p>O CS confere o CNPJ do cliente e da IZZI, os poderes e a vigência, conclui a assinatura e confirma a emissão da procuração. Em seguida, salva o documento e atualiza os controles internos.</p>
+          <p>Acesso ao sistema: <a href="https://spe.sistema.gov.br/" target="_blank" rel="noopener noreferrer">spe.sistema.gov.br</a>.</p>
+        </article>
+        <article class="painel_texto" aria-labelledby="titulo_conectividade">
+          <h2 id="titulo_conectividade">O que é o Conectividade Social?</h2>
+          <p>O <strong>Conectividade Social ICP V2</strong> é o canal eletrônico da CAIXA para troca de informações entre empregadores e a instituição, com serviços relacionados ao <strong>FGTS</strong>. Permite enviar arquivos, receber mensagens e consultar informações, conforme o perfil e os poderes de acesso.</p>
+          <h3>Principais funções</h3>
+          <ul>
+            <li><strong>Caixa Postal:</strong> enviar e receber arquivos, comunicados e informações da CAIXA.</li>
+            <li><strong>Consultas e relatórios:</strong> obter extratos, saldos e relatórios das contas vinculadas do FGTS.</li>
+            <li><strong>Regularização de informações:</strong> solicitar retificações de dados de trabalhadores e empregadores, conforme os serviços disponíveis.</li>
+            <li><strong>Procurações eletrônicas:</strong> conceder, consultar, renovar ou revogar poderes para que terceiros utilizem os serviços em nome do empregador.</li>
+          </ul>
+          <h3>Como o time CS utiliza o Conectividade Social?</h3>
+          <p>No processo de entrada do cliente, o CS providencia o registro do certificado, quando necessário, e a procuração eletrônica em favor da IZZI. Essa liberação permite que o Departamento Pessoal (DP) atue nos serviços autorizados do canal e atenda às demandas do cliente junto à CAIXA.</p>
+          <p>O CS confere o CNPJ do cliente e da IZZI, os serviços liberados e a validade. Após concluir e conferir a procuração, salva o comprovante e atualiza os controles internos.</p>
+          <p>A procuração do Conectividade Social é específica desse canal. Para acesso ao FGTS Digital e ao DET, deve ser providenciada a autorização correspondente no SPE.</p>
+          <p>Acesso ao sistema: <a href="https://conectividadesocialv2.caixa.gov.br/" target="_blank" rel="noopener noreferrer">conectividadesocialv2.caixa.gov.br</a>.</p>
+        </article>
+        <article class="painel_texto" aria-labelledby="titulo_agencianet">
+          <h2 id="titulo_agencianet">O que é a AgênciaNet?</h2>
+          <p>A <strong>AgênciaNet (Agênci@net)</strong> é um portal da Receita do Distrito Federal que reúne acessos a serviços tributários e permite cadastrar procurações eletrônicas. Por meio dessas autorizações, o contribuinte pode conceder poderes para que outra pessoa ou empresa o represente perante o Fisco do DF.</p>
+          <h3>Principais funções</h3>
+          <ul>
+            <li><strong>Procurações eletrônicas:</strong> cadastrar ou revogar autorizações de representação do contribuinte.</li>
+            <li><strong>Conferência de procurações:</strong> consultar recibos, situação e poderes concedidos ao representante.</li>
+            <li><strong>Serviços tributários:</strong> acessar serviços como certidão negativa, DAR avulso de ICMS e sistema de gestão do ISS, conforme a disponibilidade e as permissões de acesso.</li>
+          </ul>
+          <h3>Como o time CS utiliza a AgênciaNet?</h3>
+          <p>Para os clientes do Distrito Federal aos quais o procedimento se aplica, o CS providencia a procuração eletrônica em favor da IZZI. Essa autorização permite que as equipes responsáveis atuem nos serviços fiscais do DF abrangidos pelos poderes concedidos.</p>
+          <p>O CS confere o CNPJ e a inscrição no Cadastro Fiscal do Distrito Federal (CF/DF) do cliente, os dados da IZZI, os poderes e a validade. Após concluir o cadastro, confirma a situação da procuração, salva o comprovante e atualiza os controles internos.</p>
+          <p>Acesso ao sistema: <a href="https://agnet.fazenda.df.gov.br/" target="_blank" rel="noopener noreferrer">agnet.fazenda.df.gov.br</a>.</p>
+        </article>
       </section>
 
       <!-- PAINEL: Biblioteca Documental (POPs originais em PDF e transcrições por página) -->
