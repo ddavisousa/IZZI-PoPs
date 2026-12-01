@@ -114,6 +114,9 @@
         <div class="topo_acoes">
           <span class="versao">Consolidação documental · versão de trabalho</span>
           <div id="ferramentas"></div>
+          <button id="reiniciar_empregador" class="botao" type="button" hidden>
+            Voltar ao início das perguntas
+          </button>
         </div>
       </header>
 
@@ -250,11 +253,22 @@
       <section id="painel_empregador" class="painel" aria-label="Empregador Web">
         <div class="secao_titulo">
           <h2>4. Empregador Web</h2>
-          <p>Cadastro e procuração; resets são alternativas condicionais</p>
+          <p>Responda de acordo com a situação do cliente.</p>
         </div>
-        <div class="filtros" data-filtros="empregador"></div>
-        <div class="resultado_busca" id="resultado_empregador"></div>
-        <div class="etapas" id="etapas_empregador"></div>
+        <section id="guia_empregador" class="fluxo_empregador" aria-label="Fluxograma do Empregador Web">
+          <div class="pergunta_empregador">
+            <h3 tabindex="-1"></h3>
+            <details id="duvida_empregador">
+              <summary aria-label="Como saber se o cliente precisa do Empregador Web?">?</summary>
+              <div class="caixa_duvida">
+                <strong>Como saber se o cliente precisa do Empregador Web?</strong>
+                <p>Sempre que a empresa tiver pelo menos um funcionário, ela precisará do Empregador Web.</p>
+              </div>
+            </details>
+          </div>
+          <div class="opcoes_fluxo"></div>
+          <div class="orientacao_fluxo"></div>
+        </section>
       </section>
 
       <!-- PAINEL: Fase 5 - Conferência e acompanhamento -->

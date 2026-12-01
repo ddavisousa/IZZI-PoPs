@@ -3,6 +3,85 @@
    ========================================================================== */
 
 /* Variáveis globais de cores e sombras da identidade visual IZZI */
+.fluxo_empregador {
+  padding: clamp(16px, 3vw, 32px);
+  margin-bottom: 24px;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  box-shadow: var(--sombra);
+}
+
+.fluxo_empregador h3 {
+  display: inline-block;
+  margin: 0;
+  padding: 12px 18px;
+  background: var(--azul);
+  color: var(--branco);
+  border-radius: 12px;
+}
+
+.pergunta_empregador {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#duvida_empregador summary {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--azul);
+  color: var(--branco);
+  font-weight: bold;
+  cursor: pointer;
+  list-style: none;
+}
+
+#duvida_empregador summary::-webkit-details-marker {
+  display: none;
+}
+
+.caixa_duvida {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 6px);
+  left: 0;
+  box-sizing: border-box;
+  width: min(100%, 460px);
+  padding: 16px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  background: var(--lilas_claro);
+  color: var(--azul_escuro);
+  box-shadow: var(--sombra);
+}
+
+.caixa_duvida p {
+  margin: 6px 0 0;
+}
+
+.opcoes_fluxo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.opcoes_fluxo:not(:empty) {
+  margin: 0 0 0 18px;
+  padding: 18px 0 0 18px;
+}
+
+.fluxo_empregador .botao {
+  margin: 4px;
+}
+
+.orientacao_fluxo:not(:empty) {
+  margin-top: 20px;
+}
 :root {
   --azul: #233e91;
   --azul_escuro: #18295f;

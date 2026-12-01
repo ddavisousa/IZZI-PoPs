@@ -56,12 +56,99 @@ function escapar_html(valor) {
   }[caractere]));
 }
 
+const perguntas_empregador = {
+  inicio: {
+    titulo: 'Cliente precisa do Empregador Web?',
+    duvida: {
+      titulo: 'Como saber se o cliente precisa do Empregador Web?',
+      texto: 'Sempre que a empresa tiver pelo menos um funcionário, ela precisará do Empregador Web.'
+    },
+    opcoes: [['Sim', 'cadastro'], ['Não irá precisar', 'dispensado']]
+  },
+  cadastro: {
+    titulo: 'A empresa já tem um gestor cadastrado?',
+    opcoes: [['Sim', 'acesso'], ['Não', 'empregador_web_cadastrar_gestor']]
+  },
+  acesso: {
+    titulo: 'O cliente ou a contabilidade anterior enviou o acesso?',
+    duvida: {
+      titulo: 'Como verificar se o acesso foi enviado?',
+      texto: 'Confira o e-mail enviado à contabilidade anterior e a conversa com o cliente para confirmar se algum deles já enviou o acesso.'
+    },
+    opcoes: [['Sim', 'empregador_web'], ['Não', 'reset_empregador_dataprev']]
+  },
+  dispensado: { titulo: 'Registre “Não se aplica” nos controles do cliente.' }
+};
+
+const continuacao_empregador = {
+  reset_empregador_dataprev: ['Cadastro desabilitado: seguir para cadastrar gestor', 'empregador_web_cadastrar_gestor'],
+  empregador_web_cadastrar_gestor: ['Cadastro criado: seguir para procuração', 'empregador_web']
+};
+
+function exibir_fluxo_empregador(destino, historico = [], focar = true) {
+  const guia = document.getElementById('guia_empregador');
+  const titulo = guia.querySelector('h3');
+  const duvida = guia.querySelector('#duvida_empregador');
+  const opcoes = guia.querySelector('.opcoes_fluxo');
+  const orientacao = guia.querySelector('.orientacao_fluxo');
+  const pergunta = perguntas_empregador[destino];
+  const procedimento = mapa_etapas.get(destino);
+
+  duvida.open = false;
+  duvida.hidden = !pergunta?.duvida;
+  if (pergunta?.duvida) {
+    duvida.querySelector('summary').setAttribute('aria-label', pergunta.duvida.titulo);
+    duvida.querySelector('.caixa_duvida strong').textContent = pergunta.duvida.titulo;
+    duvida.querySelector('.caixa_duvida p').textContent = pergunta.duvida.texto;
+  }
+
+  titulo.textContent = pergunta?.titulo || procedimento.titulo;
+  opcoes.replaceChildren();
+  orientacao.replaceChildren();
+
+  function adicionar_botao(local, texto, acao) {
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'botao';
+    botao.textContent = texto;
+    botao.addEventListener('click', acao);
+    local.append(botao);
+  }
+
+  function avancar(proximo) {
+    exibir_fluxo_empregador(proximo, [...historico, destino]);
+  }
+
+  for (const [texto, proximo] of pergunta?.opcoes || []) {
+    adicionar_botao(opcoes, texto, () => avancar(proximo));
+  }
+
+  if (procedimento) {
+    const etapas_html = document.createElement('template');
+    etapas_html.innerHTML = renderizar_etapa(procedimento);
+    orientacao.append(etapas_html.content.querySelector('.corpo_etapa'));
+    const seguinte = continuacao_empregador[destino];
+    if (seguinte) adicionar_botao(orientacao, seguinte[0], () => avancar(seguinte[1]));
+  }
+
+  if (destino !== 'inicio') {
+    adicionar_botao(orientacao, historico.length ? 'Voltar' : 'Iniciar fluxo', () => {
+      exibir_fluxo_empregador(historico.at(-1) || 'inicio', historico.slice(0, -1));
+    });
+  }
+  if (focar) titulo.focus();
+}
+
+function rotulo_etapa(etapa) {
+  return etapa.grupo === 'empregador' ? etapa.titulo : `${etapa.numero} · ${etapa.titulo}`;
+}
+
 /**
  * Retorna o rótulo formatado "número · título" de uma etapa a partir do seu ID.
  */
 function nome_etapa(id) {
   const etapa = mapa_etapas.get(id);
-  return etapa ? `${etapa.numero} · ${etapa.titulo}` : id;
+  return etapa ? rotulo_etapa(etapa) : id;
 }
 
 /**
@@ -218,7 +305,7 @@ function renderizar_etapa(etapa) {
 
   return `<details class="procedimento" id="${escapar_html(etapa.id)}" data_grupo="${escapar_html(etapa.grupo)}">`
     + `<summary>`
-    + `<span class="numero">${escapar_html(etapa.numero)}</span>`
+    + `${etapa.grupo === 'empregador' ? '' : `<span class="numero">${escapar_html(etapa.numero)}</span>`}`
     + `<span class="cabecalho_etapa">`
     + `<h3>${escapar_html(etapa.titulo)}</h3>`
     + `<p>${escapar_html(etapa.resumo)}</p>`
@@ -251,7 +338,7 @@ function renderizar_etapa(etapa) {
       ? `<p style="margin-top:8px"><a href="${escapar_html(etapa.url_documentada)}" target="_blank" rel="noopener noreferrer">${escapar_html(etapa.rotulo_link || 'Acessar')} ↗</a><br><small style="color:var(--muted)"></small></p>`
       : ''
     }</div>`
-    + `<div class="campo"><span class="rotulo">Identificação operacional</span><p>${escapar_html(etapa.numero)} · ${escapar_html(nomes_grupos[etapa.grupo])}</p></div>`
+    + `<div class="campo"><span class="rotulo">Identificação operacional</span><p>${etapa.grupo === 'empregador' ? '' : escapar_html(etapa.numero) + ' · '}${escapar_html(nomes_grupos[etapa.grupo])}</p></div>`
     + `${etapa.id === "procuracao_sefaz" ? quadro_procuradora() : ""}`
     + `</div>`
     + `</div>`
@@ -287,6 +374,15 @@ function criar_filtros(grupo) {
  */
 function preencher_etapas() {
   grupos.forEach(grupo => {
+    if (grupo === 'empregador') {
+      exibir_fluxo_empregador('inicio', [], false);
+      for (const etapa of etapas.filter(item => item.grupo === grupo)) {
+        const texto = etapa.passos.map(p => typeof p === 'string' ? p : p.instrucao).join(' ');
+        const item = entrada(etapa.titulo, nomes_grupos[grupo], texto, { etapa: etapa.id });
+        porEtapa.set(etapa.id, item);
+      }
+      return;
+    }
     criar_filtros(grupo);
     const itens = etapas.filter(etapa => etapa.grupo === grupo);
     document.getElementById(`etapas_${grupo}`).innerHTML = itens.map(renderizar_etapa).join('');
@@ -382,7 +478,7 @@ function atualizar_resultados(grupo) {
       const el = document.getElementById(e.id);
       if (!porEtapa.has(e.id)) {
         const item = entrada(
-          e.numero + ' · ' + e.titulo,
+          rotulo_etapa(e),
           '',
           [...(e.pre || []), ...e.passos.map(p => typeof p === 'string' ? p : [p.instrucao, ...(p.itens || [])].join(' '))].join(' '),
           { etapa: e.id }
@@ -488,6 +584,7 @@ function pesquisarCentral() {
  * e opcionalmente atualiza o hash (#) da URL.
  */
 function mostrar_painel(nome, atualizar_hash = true) {
+  document.getElementById('reiniciar_empregador').hidden = nome !== 'empregador';
   document.querySelectorAll('.compacto').forEach(el => el.hidden = el.dataset.filtros !== nome);
   document.querySelectorAll('.painel').forEach(el => el.classList.toggle('ativo', el.id === `painel_${nome}`));
   document.querySelectorAll('[data-painel]').forEach(el => {
@@ -505,6 +602,10 @@ function ir_para_etapa(id) {
   const etapa = mapa_etapas.get(id);
   if (!etapa) return;
   mostrar_painel(etapa.grupo);
+  if (etapa.grupo === 'empregador') {
+    exibir_fluxo_empregador(id);
+    return;
+  }
   filtros[etapa.grupo] = '';
   const campo = document.querySelector(`[data-busca="${etapa.grupo}"]`);
   campo.value = '';
@@ -701,6 +802,17 @@ function iniciar() {
 }
 
 // Executa a inicialização, indexação e configura os ouvintes da Pesquisa Global
+// O próprio summary abre e fecha a ajuda pelo comportamento nativo de details.
+document.addEventListener('click', evento => {
+  const duvida = document.getElementById('duvida_empregador');
+  if (duvida.open && !evento.target.closest('#duvida_empregador summary')) {
+    duvida.open = false;
+  }
+}, true);
+
+document.getElementById('reiniciar_empregador').addEventListener('click', () => {
+  exibir_fluxo_empregador('inicio');
+});
 iniciar();
 indexarCentral();
 pesquisarCentral();

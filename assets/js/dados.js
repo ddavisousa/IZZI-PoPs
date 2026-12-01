@@ -422,11 +422,7 @@ Sugiro que a reunião aconteça no (dia da semana), (dia) de (mês), às
           "itens": [
             "Escopo completo: Fiscal, DP e Societário.",
             "Escopo somente fiscal: Fiscal."
-          ],
-          // Cole a mensagem oficial entre as crases. As quebras de linha serão preservadas.
-          "mensagem": `Para dar sequência, precisaremos dos seguintes documentos:
-
-- DP`
+          ]
         },
         "Conferir cada e-mail por completo antes de enviar, incluindo destinatário, assunto, conteúdo e anexos.",
         "Enviar à contabilidade anterior os e-mails padrão selecionados e conferidos.",
