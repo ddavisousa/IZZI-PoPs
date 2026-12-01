@@ -9,7 +9,7 @@ window.DADOS_OPERACIONAIS = {
     "versao": "Protótipo consolidado · revisão documental pendente",
     "qtd_pdfs": 16,
     "qtd_fontes": 17,
-    "qtd_etapas": 22,
+    "qtd_etapas": 21,
     "aviso": "Ferramenta de consulta e simulação local; não registra clientes, não compartilha status e não substitui os sistemas oficiais."
   },
   "etapas": [
@@ -96,7 +96,6 @@ window.DADOS_OPERACIONAIS = {
         "entrada_slack"
       ],
       "paralelo": [
-        "gestao_pendencias"
       ]
     },
     {
@@ -142,8 +141,7 @@ window.DADOS_OPERACIONAIS = {
         "cadastro_dominio"
       ],
       "paralelo": [
-        "notion_cadastro",
-        "gestao_pendencias"
+        "notion_cadastro"
       ]
     },
     {
@@ -391,8 +389,7 @@ Sugiro que a reunião aconteça no (dia da semana), (dia) de (mês), às
         "cadastro_dominio"
       ],
       "paralelo": [
-        "whatsapp_grupo",
-        "gestao_pendencias"
+        "whatsapp_grupo"
       ]
     },
     {
@@ -847,7 +844,6 @@ Sugiro que a reunião aconteça no (dia da semana), (dia) de (mês), às
         "certificado_conferencia"
       ],
       "paralelo": [
-        "gestao_pendencias"
       ]
     },
     {
@@ -892,7 +888,6 @@ Sugiro que a reunião aconteça no (dia da semana), (dia) de (mês), às
         "certificado_conferencia"
       ],
       "paralelo": [
-        "gestao_pendencias"
       ]
     },
     {
@@ -944,55 +939,13 @@ Sugiro que a reunião aconteça no (dia da semana), (dia) de (mês), às
         "empregador_web"
       ],
       "paralelo": [
-        "gestao_pendencias"
       ],
       "url_documentada": "https://portalcidadao.dataprev.gov.br/#/trabalho",
       "decisoes": []
     },
     {
-      "id": "gestao_pendencias",
-      "numero": "5.1",
-      "titulo": "Gerenciar prazo de 24 horas, pendências e impedimentos",
-      "grupo": "conferencia",
-      "resumo": "Acompanhar atividades, contatar responsáveis e registrar bloqueios sem declarar conclusão indevida.",
-      "sistema": "Jornada / Base Unificada / tarefas / e-mail",
-      "fontes": [
-        "pendencias"
-      ],
-      "etiquetas": [
-        "Controle contínuo",
-        "Conferência"
-      ],
-      "pre": [
-        "Comunicação de Entrada e tarefas de acompanhamento abertas."
-      ],
-      "passos": [
-        "A partir do recebimento da Comunicação de Entrada, levantar cadastros, contatos, documentos, certificado, procurações e Empregador Web aplicável.",
-        "Registrar tarefas e status pendentes nos controles.",
-        "Priorizar as ações executáveis pela IZZI dentro do prazo operacional de 24 horas.",
-        "Quando houver dependência externa, registrar o documento/informação faltante e a tentativa já realizada no Gestta.",
-        "Sem resposta à primeira mensagem/e-mail, tentar novo contato; se persistir, realizar ligação telefônica.",
-        "Se não houver resposta, registrar a atividade como impedida no Gestta e documentar as tentativas de contato.",
-        "Quando houver impedimentos, informar o responsável interno para não ameaçar prazos ou outras atividades.",
-        "Não encerrar o processo se restarem etapas pendentes."
-      ],
-      "alertas": [
-        "Atentar-se ao prazo estipulado pela tarefa e verificar se a contagem dos dias é corrida ou útil.",
-        "“Impedimento” representa bloqueio documentado, não atividade concluída."
-      ],
-      "conclusao": "Tarefas concluídas conferidas; pendências documentadas e acompanhadas.",
-      "registros": "Jornada, Base Unificada, tarefas e evidências quando aplicável.",
-      "dependencias": [],
-      "paralelo": [
-        "entrada_slack",
-        "Base_unificada",
-        "solicitar_documentos",
-        "procuracao_rfb"
-      ]
-    },
-    {
       "id": "conferencia_final",
-      "numero": "5.2",
+      "numero": "5.1",
       "titulo": "Conferir o onboarding e concluir o acompanhamento",
       "grupo": "conferencia",
       "resumo": "Revisar cadastro, procurações, comunicação, evidências e atividades condicionais.",
@@ -1011,15 +964,13 @@ Sugiro que a reunião aconteça no (dia da semana), (dia) de (mês), às
         "Atividades aplicáveis executadas e evidências disponíveis."
       ],
       "passos": [
-        "Conferir o cadastro na Domínio, CNPJ, código, competências, opções de Registro Contábil e Onvio.",
-        "Conferir Jornada do Cliente (Fiscal, DP e Paralegal), Base Unificada e Notion.",
-        "Confirmar comunicação inicial, situação do grupo, documentos solicitados e contato com a antiga contabilidade.",
-        "Conferir disponibilidade do certificado e situação das procurações RFB, DET/FGTS, SEFAZ-DF quando aplicável e Conectividade Social.",
-        "Conferir a necessidade do Empregador Web e, quando aplicável, o resultado da consulta da procuração.",
-        "Validar nomes, pastas e arquivos de comprovação, sem reproduzir credenciais.",
-        "Atualizar cada status como “OK” apenas se efetivamente concluído.",
-        "Registrar “Não se aplica” somente quando existir justificativa confirmada; manter impedimentos e pendências em acompanhamento.",
-        "Encerrar a entrada somente quando não houver atividades obrigatórias pendentes."
+        "Verificar se os dados do cliente conferem entre Domínio, Base Unificada, Jornada do Cliente e Notion.",
+        "Confirmar se o grupo do cliente foi criado, os documentos foram solicitados e, quando aplicável, a contabilidade anterior foi contatada.",
+        "Verificar se o certificado digital está disponível, dentro da validade e vinculado ao CNPJ do cliente.",
+        "Confirmar se a IZZI recebeu as procurações necessárias no e-CAC, SPE, AgênciaNet e Conectividade Social, conforme o caso.",
+        "Quando o Empregador Web for necessário, conferir se o acesso e a procuração estão regularizados conforme o fluxograma.",
+        "Verificar se os comprovantes estão na pasta do cliente e se os controles refletem o que foi concluído e o que não se aplica.",
+        "Conferir se ainda há alguma atividade obrigatória em aberto. Se houver, registrar o responsável e a próxima ação. Se todas estiverem concluídas, encerrar o acompanhamento."
       ],
       "conclusao": "Processo conferido e apto a encerramento, ou pendências mantidas abertas com responsável e motivo.",
       "registros": "Jornada do Cliente, Base Unificada, Notion e tarefas internas.",

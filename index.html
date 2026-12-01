@@ -108,8 +108,7 @@
         <div>
           <span class="sobretitulo">Operações · Customer Success</span>
           <h1>Entrada e habilitação de novos clientes</h1>
-          <p>Um fluxo único para consultar o passo a passo, entender dependências, identificar exceções e conferir
-            atividades.</p>
+          <p>Escolha uma fase para consultar os procedimentos de entrada do cliente.</p>
         </div>
         <div class="topo_acoes">
           <span class="versao">Consolidação documental · versão de trabalho</span>
@@ -124,7 +123,6 @@
       <section id="painel_visao" class="painel ativo" aria-label="Visão geral">
         <div class="secao_titulo">
           <h2>Mapa do processo</h2>
-          <p>Selecione uma fase para consultar as instruções</p>
         </div>
 
         <!-- Botões de atalho rápido para cada uma das 5 fases -->
@@ -159,31 +157,24 @@
         <!-- Cartões de fluxo principal e ramos/exceções -->
         <div class="dividido">
           <div class="cartao">
-            <h3>Ordem principal de execução</h3>
-            <div class="caminho">
-              <span>Slack</span><b>→</b>
-              <span>CNPJ</span><b>→</b>
-              <span>Domínio</span><b>→</b>
-              <span>Jornada, Base e Notion</span><b>→</b>
-              <span>Cliente / documentos</span><b>→</b>
-              <span>Certificado</span><b>→</b>
-              <span>Procurações</span><b>→</b>
-              <span>Conferir</span>
-            </div>
-            <p>O contato com a contabilidade anterior começa assim que o e-mail é confirmado. A gestão de pendências
-              acompanha todas as etapas, e processos independentes podem avançar simultaneamente.</p>
+            <h3>Sequência sugerida</h3>
+            <ol class="sequencia_inicio">
+              <li>Conferir a entrada no Slack e validar o CNPJ.</li>
+              <li>Cadastrar na Domínio e atualizar Base Unificada, Jornada e Notion.</li>
+              <li>Criar o grupo, solicitar documentos e abrir as tarefas no Gestta.</li>
+              <li>Quando aplicável, contatar a contabilidade anterior. Concluir o cadastro na Domínio.</li>
+              <li>Localizar o certificado, instalar quando necessário e conferir validade e CNPJ.</li>
+              <li>Providenciar as procurações aplicáveis ao cliente.</li>
+              <li>Verificar a necessidade do Empregador Web e regularizar o acesso e a procuração.</li>
+              <li>Conferir registros e comprovantes antes de concluir a entrada.</li>
+            </ol>
+            <p>Acompanhe as pendências desde o início. Enquanto aguarda um retorno, avance nas atividades independentes.</p>
           </div>
-
-          <div class="cartao">
-            <h3>Ramos e exceções</h3>
-            <div class="regra_fluxo">
-              <div><strong>gov.br exige verificação?</strong> Solicitar confirmação autorizada; enquanto aguarda,
-                adiantar SEFAZ-DF/Conectividade quando possível.</div>
-              <div><strong>Cliente fora do DF?</strong> O POP Agência Net/SEFAZ-DF não se aplica; outros entes ainda
-                carecem de instruções.</div>
-              <div><strong>Empregador Web inacessível?</strong> Seguir o reset pelo Portal do Cidadão quando o cadastro
-                anterior estiver inacessível.</div>
-            </div>
+          <div class="cartao situacoes_inicio">
+            <h3>Situações especiais</h3>
+            <details><summary>O gov.br pediu confirmação?</summary><p>Solicite a confirmação ao representante autorizado. Enquanto aguarda, adiante a AgênciaNet ou o Conectividade Social quando aplicáveis e autorizados.</p></details>
+            <details><summary>O cliente está fora do DF?</summary><p>Pule a etapa 3.3, específica da AgênciaNet do Distrito Federal. Confira as demais procurações aplicáveis ao cliente.</p></details>
+            <details><summary>Não consegue acessar o cadastro do cliente no Empregador Web?</summary><p>Abra a seção “Empregador Web” e selecione a opção que descreve a situação do cliente. O fluxograma indica como prosseguir, inclusive quando for necessário desabilitar o gestor anterior.</p></details>
           </div>
         </div>
 

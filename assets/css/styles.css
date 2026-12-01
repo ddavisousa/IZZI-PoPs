@@ -389,6 +389,11 @@ a:focus-visible {
 }
 
 .fase {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  cursor: pointer;
   background: #fff;
   border: 1px solid var(--borda);
   padding: 18px 13px;
@@ -398,8 +403,20 @@ a:focus-visible {
   transition: .15s;
 }
 
-.fase:hover {
-  border-color: #a7b4e9;
+.fase::after {
+  content: "";
+  position: absolute;
+  top: 23px;
+  right: 16px;
+  width: 7px;
+  height: 7px;
+  border: solid #536cac;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+
+.fase:hover, .fase:focus-visible {
+  border-color: #4566b8;
   transform: translateY(-2px);
 }
 
@@ -423,6 +440,51 @@ a:focus-visible {
 }
 
 /* Cartões informativos e layout em duas colunas */
+.topo:has(+ #painel_visao.ativo) {
+  margin-bottom: 16px;
+}
+
+#painel_visao > .secao_titulo:first-child {
+  margin-top: 0;
+}
+
+#painel_visao .secao_titulo {
+  margin-bottom: 12px;
+}
+
+#painel_visao .fase,
+#painel_visao .cartao {
+  padding: clamp(16px, 1.6vw, 24px);
+}
+
+#painel_visao .fase strong {
+  margin: 12px 0 7px;
+  font-size: 15px;
+}
+
+#painel_visao .fase small {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+#painel_visao .dividido {
+  margin-top: 24px;
+}
+
+#painel_visao .cartao h3 {
+  margin-bottom: 14px;
+}
+
+#painel_visao .situacoes_inicio details {
+  padding-block: 14px;
+}
+
+.topo:has(+ #painel_visao.ativo) .versao {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 5px 10px;
+}
+
 .dividido {
   display: grid;
   grid-template-columns: 1.55fr 1fr;
@@ -457,6 +519,35 @@ a:focus-visible {
 
 .cartao li {
   margin: 7px 0;
+}
+
+.sequencia_inicio {
+  columns: 2 210px;
+  column-gap: 32px;
+  padding-left: 24px;
+  font-size: 13px;
+}
+
+.sequencia_inicio li {
+  break-inside: avoid;
+  margin: 0 0 10px;
+  padding-left: 3px;
+}
+
+.sequencia_inicio li::marker {
+  color: #4566a4;
+  font-weight: 700;
+}
+
+.situacoes_inicio details {
+  border-top: 1px solid var(--borda);
+  padding: 12px 0;
+  font-size: 13px;
+}
+
+.situacoes_inicio summary {
+  cursor: pointer;
+  font-weight: 600;
 }
 
 .regra_fluxo {
