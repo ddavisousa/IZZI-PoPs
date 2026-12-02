@@ -19,9 +19,7 @@ window.DADOS_OPERACIONAIS = {
       "titulo": "Receber a Comunicação de Entrada e conferir os dados do CNPJ",
       "grupo": "cadastro",
       "resumo": "Conferir a Comunicação de Entrada, os dados do CNPJ e as competências para iniciar o acompanhamento.",
-      "sistema": "Slack / Consultar CNPJ",
-      "url_documentada": "https://solucoes.receita.fazenda.gov.br/Servicos/cnpjreva/",
-      "rotulo_link": "Consultar CNPJ",
+      "sistema": "Slack",
       "fontes": [
         "dominio",
         "jornada",
@@ -41,11 +39,6 @@ window.DADOS_OPERACIONAIS = {
         "No Slack, abrir o canal “processos de novos clientes”.",
         "Localizar a Comunicação de Entrada da empresa.",
         "Reunir a razão social, o CNPJ e as demais informações enviadas.",
-        "Acessar o site “Consultar CNPJ”.",
-        "Emitir o cartão CNPJ com o CNPJ do cliente.",
-        "Conferir a identificação e os dados cadastrais da empresa.",
-        "Comparar a razão social e o CNPJ com a Comunicação de Entrada.",
-        "Identificar a data cadastral da empresa (cartão CNPJ).",
         "Identificar a competência de início dos serviços da IZZI (Slack).",
         "Se houver informações ausentes ou divergentes, registrá-las e solicitar confirmação ao responsável, Matheus.",
         "Identificar se o certificado digital foi enviado na Comunicação de Entrada (Slack).",
@@ -62,7 +55,9 @@ window.DADOS_OPERACIONAIS = {
       "titulo": "Cadastrar o novo cliente na Domínio",
       "grupo": "cadastro",
       "resumo": "Criar o registro da empresa, configurar módulos e conferir o salvamento.",
-      "sistema": "Domínio e Cartão CNPJ",
+      "sistema": "Domínio / Cartão CNPJ",
+      "url_documentada": "https://solucoes.receita.fazenda.gov.br/Servicos/cnpjreva/",
+      "rotulo_link": "Consultar CNPJ",
       "fontes": [
         "dominio"
       ],
@@ -76,6 +71,7 @@ window.DADOS_OPERACIONAIS = {
       ],
       "passos": [
         "Abrir o sistema Domínio no navegador.",
+        "Acessar a aba “Registro”.",
         "Na barra superior, selecionar “Controle” e depois “Empresas”.",
         "Na barra inferior, clicar em “Novo”.",
         "Informar o CNPJ da empresa.",
@@ -117,21 +113,21 @@ window.DADOS_OPERACIONAIS = {
       ],
       "pre": [
         "Empresa cadastrada na Domínio e código disponível.",
-        "Informações da Comunicação de Entrada e consulta do CNPJ."
+        "Informações da Comunicação de Entrada e da consulta ao CNPJ."
       ],
       "passos": [
         "Abrir a planilha Base Unificada.",
-        "Adicionar uma nova linha e informar o código da empresa na Domínio.",
-        "Preencher a data de competência do cliente.",
-        "Selecionar a origem do cliente conforme o caso, “Constituído na IZZI” ou “Transição”.",
-        "Definir o status do cliente como “Em processo de entrada”.",
-        "Preencher a razão social do cliente.",
-        "Conferir a informação de gestão de clientes no Slack e preencher o campo correspondente.",
-        "Preencher o CNPJ do cliente.",
-        "Informar o estado (UF) do cliente.",
-        "Informar o nome do grupo do cliente no Messenger.",
-        "Conferir o escopo contratado e indicar se o serviço é completo (Fiscal, Contábil e DP) ou somente fiscal.",
-        "Selecionar Viviane como responsável pelo atendimento.",
+        "Adicionar uma nova linha e informar o código da empresa na coluna “Código”.",
+        "Preencher a data de competência do cliente na coluna “1ª Competência IZZI”.",
+        "Na coluna “Origem CNPJ”, selecionar “Constituído na IZZI” ou “Transição”, conforme a origem do cliente.",
+        "Definir o status do cliente como “Em processo de entrada” na coluna “Classificação”.",
+        "Preencher a razão social do cliente na coluna “Razão social”.",
+        "Conferir a informação sobre a gestão de clientes no Slack e registrá-la na coluna “Gestão de Clientes”.",
+        "Preencher o CNPJ do cliente na coluna “CNPJ”.",
+        "Informar o estado (UF) do cliente na coluna “Estado”.",
+        "Conferir o nome do grupo no Slack e registrá-lo na coluna “Nome do Grupo Whatsapp”.",
+        "Conferir o escopo contratado no Slack e indicar na coluna “Escopo IZZI” se o serviço é completo (Fiscal, Contábil e DP) ou somente fiscal.",
+        "Selecionar Viviane como responsável pelo atendimento na coluna “Resp. Atendimento”.",
         "Manter em branco os demais campos da planilha.",
         "Conferir se todos os campos previstos nesta etapa estão preenchidos."
       ],
@@ -166,15 +162,15 @@ window.DADOS_OPERACIONAIS = {
       ],
       "passos": [
         "Abrir a planilha Jornada do Cliente.",
-        "Adicionar uma nova linha e informar o código da empresa na Domínio.",
-        "Preencher a data de competência do cliente.",
-        "Selecionar a origem do cliente conforme o caso, “Constituído na IZZI” ou “Transição”.",
-        "Preencher a razão social do cliente.",
-        "Conferir a informação de gestão de clientes no Slack e preencher o campo correspondente.",
-        "Preencher o CNPJ do cliente.",
-        "Marcar os demais campos como “Pendente”.",
+        "Adicionar uma nova linha e informar o código da empresa na coluna “A”.",
+        "Preencher a data de competência do cliente na coluna “Início”.",
+        "Na coluna “Origem”, selecionar “Constituído na IZZI” ou “Transição”, conforme a origem do cliente.",
+        "Preencher a razão social do cliente na coluna “Razão Social”.",
+        "Conferir a informação sobre a gestão de clientes no Slack e registrá-la na coluna “Gestão de Clientes”.",
+        "Preencher o CNPJ do cliente na coluna “CNPJ”.",
+        "Marcar as demais colunas como “Pendente”.",
         "Consultar o Slack e verificar se o certificado digital do cliente já foi recebido.",
-        "Se o recebimento estiver confirmado, marcar o campo “Certificado Digital” como “OK”.",
+        "Se o recebimento estiver confirmado, marcar a coluna “Certificado Digital” como “OK”.",
         "Conferir se todos os campos previstos nesta etapa estão preenchidos."
       ]
     },
@@ -260,7 +256,7 @@ Sou o Davi, do time de Sucesso do Cliente da IZZI e estou responsável pela cria
 Para que eu consiga te incluir no grupo, pode salvar esse nosso contato, por gentileza?`
         },
         "Criar o grupo no Messenger com o nome enviado pelo comercial no canal “processos de novos clientes” do Slack.",
-        "Adicionar Contato IZZI (Backup), Samuel, Ana Paula, Matheus, Phelipe, Rafaela, Tharciso e o(s) cliente(s) ao(s) grupo(s).", "Usar o celular da IZZI para adicionar a foto do(s) grupo(s).",
+        "Adicionar Contato IZZI (Backup), Samuel, Ana Paula, Matheus, Phelipe, Rafaela, Tharcísio e o(s) cliente(s) ao(s) grupo(s).", "Usar o celular da IZZI para adicionar a foto do(s) grupo(s).",
         "Conferir os dados do grupo e confirmar se todos os participantes foram adicionados."
       ],
       "decisoes": [],
@@ -418,7 +414,7 @@ Poderia, por gentileza, nos informar o melhor e-mail para enviarmos essa solicit
           "instrucao": "Selecionar os e-mails padrão conforme o escopo:",
           "itens": [
             "Escopo completo: Fiscal, DP e Societário.",
-            "Escopo somente fiscal: Fiscal."
+            "Escopo somente fiscal: Fiscal e Societário."
           ]
         },
         "Conferir cada e-mail por completo antes de enviar, incluindo destinatário, assunto, conteúdo e anexos.",
@@ -484,7 +480,8 @@ Poderia, por gentileza, nos informar o melhor e-mail para enviarmos essa solicit
         "Clicar em “Incluir” no canto inferior direito para adicionar um sócio ao quadro societário.",
         "Informar o CPF do sócio e o valor do “Capital Integralizado”. No campo “Participação”, informar o percentual do sócio conforme o contrato social.",
         "Repetir a inclusão para cada sócio. Conferir se os percentuais somam 100% e se os valores integralizados correspondem ao contrato social.",
-        "Clicar em “Gravar” e conferir se o quadro societário foi salvo."
+        "Incluir a inscrição estadual do CNPJ conforme a Secretaria de Fazenda da UF.",
+        "Clicar em “Gravar” e conferir se as informações foram salvas."
       ],
       "conclusao": "Todos os sócios cadastrados, responsável legal informado e quadro societário salvo com percentuais e valores conferidos conforme o contrato social.",
       "registros": "Cadastros de Sócios e Empresas e Quadro Societário gravados na Domínio.",
