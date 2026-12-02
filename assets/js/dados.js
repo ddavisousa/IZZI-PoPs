@@ -277,7 +277,7 @@ Para que eu consiga te incluir no grupo, pode salvar esse nosso contato, por gen
       "numero": "1.7",
       "titulo": "Conduzir a comunicação no grupo com o cliente",
       "grupo": "cadastro",
-      "resumo": "Apresentar o grupo, solicitar documentos, contatar a contabilidade atual e agendar reunião.",
+      "resumo": "Apresentar o grupo, solicitar documentos e agendar reunião.",
       "sistema": "Gestta Messenger / WhatsApp",
       "url_documentada": "https://onvio.com.br/login/#/",
       "rotulo_link": "Abrir Onvio",
@@ -298,7 +298,7 @@ Para que eu consiga te incluir no grupo, pode salvar esse nosso contato, por gen
         {
           "instrucao": "Informar aos clientes o objetivo do grupo e perguntar se desejam adicionar mais alguém.",
           // Cole a mensagem oficial entre as crases. As quebras de linha serão preservadas.
-          "mensagem": `Bom dia! (nome do cliente). Tudo bem?
+          "mensagem": `Bom dia/Boa tarde! (nome do cliente). Tudo bem?
 Criei este grupo para acompanhar seu processo de entrada na IZZI.
 Este grupo é integrado ao nosso sistema, então, sempre que precisar, envie por aqui mesmo — a equipe responsável será notificada!
 
@@ -326,14 +326,6 @@ Existe mais alguém que queira adicionar ao(s) grupo(s)?`
 - Certificado digital`
         },
         {
-          "instrucao": "Ao receber o contato da contabilidade atual do cliente, enviar uma mensagem para contabilidade solicitando um endereço de e-mail deles.",
-          "mensagem": `Bom dia/Boa tarde, (nome do escritório/responsável). Tudo bem?
-
-Somos da IZZI Contabilidade, o novo escritório responsável pelas empresas do (Grupo de empresas que estão em processo de entrada). Neste primeiro momento, precisaremos solicitar alguns documentos e informações para dar andamento às demandas.
-
-Poderia, por gentileza, nos informar o melhor e-mail para enviarmos essa solicitação?`
-        },
-        {
           "instrucao": "Agendar a reunião de onboarding com o cliente.",
           "mensagem": `Nosso próximo passo é agendarmos nossa reunião de onboarding, momento em que faremos a integração entre nossas empresas, (nome da empresa do cliente) e IZZI. A reunião será virtual, terá duração aproximada de uma hora e abordará os principais pontos da nossa parceria e os próximos passos.
 
@@ -343,7 +335,7 @@ Sugiro que a reunião aconteça no (dia da semana), (dia) de (mês), às
       ],
       "alertas": [],
       "decisoes": [],
-      "conclusao": "Participantes confirmados, documentos solicitados, contabilidade atual contatada e reunião agendada.",
+      "conclusao": "Participantes confirmados, documentos solicitados e reunião agendada.",
       "registros": "Tarefas e planilhas de acompanhamento.",
       "dependencias": [
         "whatsapp_grupo"
@@ -408,11 +400,19 @@ Sugiro que a reunião aconteça no (dia da semana), (dia) de (mês), às
         "Alta prioridade"
       ],
       "pre": [
-        "E-mail da contabilidade anterior confirmado pelo cliente.",
+        "Contato da contabilidade anterior informado pelo cliente.",
         "Razão social e CNPJ da empresa cliente."
       ],
       "passos": [
-        "Confirmar o endereço de e-mail da contabilidade atual do cliente.",
+        {
+          "instrucao": "Usar o contato informado pelo cliente para pedir à contabilidade anterior o e-mail para solicitação de documentos.",
+          "mensagem": `Bom dia/Boa tarde, (nome do escritório/responsável). Tudo bem?
+
+Somos da IZZI Contabilidade, o novo escritório responsável pelas empresas do (Grupo de empresas que estão em processo de entrada). Neste primeiro momento, precisaremos solicitar alguns documentos e informações para dar andamento às demandas.
+
+Poderia, por gentileza, nos informar o melhor e-mail para enviarmos essa solicitação?`
+        },
+        "Conferir o endereço de e-mail informado pela contabilidade anterior.",
         "Verificar se o escopo dos serviços do cliente é completo ou somente fiscal.",
         {
           "instrucao": "Selecionar os e-mails padrão conforme o escopo:",
