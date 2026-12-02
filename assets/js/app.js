@@ -56,6 +56,21 @@ function escapar_html(valor) {
   }[caractere]));
 }
 
+/**
+ * Permite apenas URLs http(s) ou caminhos relativos seguros (evita esquemas como javascript:).
+ */
+function validar_url_segura(url) {
+  const texto = String(url ?? '').trim();
+  if (!texto) return '';
+  if (/^https?:\/\//i.test(texto)) return texto;
+  if (/^[a-z0-9._/-]+(?:%[0-9a-f]{2}|[a-z0-9._/-])*$/i.test(texto) && !texto.startsWith('//')) {
+    return texto;
+  }
+  return '';
+}
+
+let estado_empregador = { destino: 'inicio', historico: [] };
+
 const perguntas_empregador = {
   inicio: {
     titulo: 'Cliente precisa do Empregador Web?',
@@ -86,6 +101,7 @@ const continuacao_empregador = {
 };
 
 function exibir_fluxo_empregador(destino, historico = [], focar = true) {
+  estado_empregador = { destino, historico: [...historico] };
   const guia = document.getElementById('guia_empregador');
   const titulo = guia.querySelector('h3');
   const duvida = guia.querySelector('#duvida_empregador');
@@ -248,7 +264,12 @@ function renderizar_passo(passo) {
   if (passo.pdfs?.length || passo.pdf) {
     const pdfs = passo.pdfs || [{ arquivo: passo.pdf, rotulo: passo.rotulo_pdf || 'Abrir PDF' }];
     return `<li>${escapar_html(passo.instrucao)}
-      <div class="templates_email">${pdfs.map(pdf => `<a class="template_email" href="${escapar_html(pdf.arquivo)}" target="_blank" rel="noopener noreferrer">${escapar_html(pdf.rotulo)} ↗</a>`).join('')}</div>
+      <div class="templates_email">${pdfs.map(pdf => {
+        const href = validar_url_segura(pdf.arquivo);
+        return href
+          ? `<a class="template_email" href="${escapar_html(href)}" target="_blank" rel="noopener noreferrer">${escapar_html(pdf.rotulo || 'Abrir PDF')} ↗</a>`
+          : `<span class="template_email">${escapar_html(pdf.rotulo || 'PDF')}</span>`;
+      }).join('')}</div>
     </li>`;
   }
 
@@ -276,9 +297,24 @@ function renderizar_passo(passo) {
   </li>`;
 }
 
+function renderizar_acoes_icone(entidade, id, rotulo) {
+  const idEsc = escapar_html(id);
+  const rotuloEsc = escapar_html(rotulo);
+  const attrEditar = entidade === 'etapa' ? `data-editar-etapa="${idEsc}"` : `data-editar-secao="${idEsc}"`;
+  const attrHist = entidade === 'etapa' ? `data-historico-etapa="${idEsc}"` : `data-historico-secao="${idEsc}"`;
+
+  return `<button type="button" class="botao_acao" ${attrEditar} aria-label="Editar ${rotuloEsc}" title="Editar">`
+    + `<svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#izzi-icone-editar"></use></svg>`
+    + `</button>`
+    + `<button type="button" class="botao_acao" ${attrHist} aria-label="Histórico de ${rotuloEsc}" title="Histórico">`
+    + `<svg width="16" height="16" aria-hidden="true" focusable="false"><use href="#izzi-icone-historico"></use></svg>`
+    + `</button>`;
+}
+
 function renderizar_etapa(etapa) {
-  const fontes_referencias = etapa.fontes.map(id => {
+  const fontes_referencias = (etapa.fontes || []).map(id => {
     const f = mapa_fontes.get(id);
+    if (!f) return '';
     return `<a class="fonte_link" href="#fonte_${escapar_html(id)}" data-fonte="${escapar_html(id)}" title="Consultar o POP e seu PDF original">${escapar_html(f.titulo)}</a>`;
   }).join('');
 
@@ -298,11 +334,13 @@ function renderizar_etapa(etapa) {
     `<div class="box_decisao"><strong>◇ Decisão ou exceção:</strong> ${escapar_html(texto)}</div>`
   ).join('');
 
-  const tags = etapa.etiquetas.map(texto =>
+  const tags = (etapa.etiquetas || []).map(texto =>
     `<span class="chip ${classe_etiqueta(texto)}">${escapar_html(texto)}</span>`
   ).join('');
 
-  const passos = `<h4 class="subtitulo">Passo a passo</h4><ol class="passos">${etapa.passos.map(renderizar_passo).join('')}</ol>`;
+  const passos = `<h4 class="subtitulo">Passo a passo</h4><ol class="passos">${(etapa.passos || []).map(renderizar_passo).join('')}</ol>`;
+  const urlSegura = validar_url_segura(etapa.url_documentada);
+  const acoesEtapa = `<div class="acoes_etapa">${renderizar_acoes_icone('etapa', etapa.id, rotulo_etapa(etapa))}</div>`;
 
   return `<details class="procedimento" id="${escapar_html(etapa.id)}" data_grupo="${escapar_html(etapa.grupo)}">`
     + `<summary>`
@@ -335,8 +373,8 @@ function renderizar_etapa(etapa) {
     + `${etapa.id === "procuracao_sefaz" ? passos : ""}`
     + `</div>`
     + `<div>`
-    + `<div class="campo"><span class="rotulo">Sistema ou ferramenta</span><p>${escapar_html(etapa.sistema)}</p>${etapa.url_documentada
-      ? `<p style="margin-top:8px"><a href="${escapar_html(etapa.url_documentada)}" target="_blank" rel="noopener noreferrer">${escapar_html(etapa.rotulo_link || 'Acessar')} ↗</a><br><small style="color:var(--muted)"></small></p>`
+    + `<div class="campo"><span class="rotulo">Sistema ou ferramenta</span><p>${escapar_html(etapa.sistema)}</p>${urlSegura
+      ? `<p style="margin-top:8px"><a href="${escapar_html(urlSegura)}" target="_blank" rel="noopener noreferrer">${escapar_html(etapa.rotulo_link || 'Acessar')} ↗</a><br><small style="color:var(--muted)"></small></p>`
       : ''
     }</div>`
     + `<div class="campo"><span class="rotulo">Identificação operacional</span><p>${etapa.grupo === 'empregador' ? '' : escapar_html(etapa.numero) + ' · '}${escapar_html(nomes_grupos[etapa.grupo])}</p></div>`
@@ -352,7 +390,8 @@ function renderizar_etapa(etapa) {
     + `<div class="vinculo"><span class="rotulo">Dependências</span>${dependencias}</div>`
     + `<div class="vinculo"><span class="rotulo">Pode avançar em paralelo</span>${paralelo}</div>`
     + `</div>`
-    + `<div class="fontes_linha"><span class="rotulo" style="margin:0">Fontes documentais</span>${fontes_referencias}</div>`
+    + `${fontes_referencias ? `<div class="fontes_linha"><span class="rotulo" style="margin:0">Fontes documentais</span>${fontes_referencias}</div>` : ''}`
+    + `${acoesEtapa}`
     + `</div>`
     + `</details>`;
 }
@@ -406,10 +445,17 @@ function palavras(texto) {
 }
 
 /**
- * Extrai todo o texto visível dentro de um elemento DOM usando TreeWalker.
+ * Extrai todo o texto visível dentro de um elemento DOM usando TreeWalker,
+ * ignorando controles internos de edição/histórico.
  */
 function textoPesquisavel(elemento) {
-  const leitor = document.createTreeWalker(elemento, NodeFilter.SHOW_TEXT);
+  const leitor = document.createTreeWalker(elemento, NodeFilter.SHOW_TEXT, {
+    acceptNode(no) {
+      return no.parentElement?.closest('.acoes_etapa, .acoes_secao')
+        ? NodeFilter.FILTER_REJECT
+        : NodeFilter.FILTER_ACCEPT;
+    }
+  });
   const partes = [];
   while (leitor.nextNode()) partes.push(leitor.currentNode.nodeValue);
   return partes.join(' ');
@@ -467,6 +513,25 @@ function relevancia(item, consulta) {
   return total;
 }
 
+function criar_entrada_etapa(e) {
+  const textoPassos = (e.passos || []).map(p => (
+    typeof p === 'string' ? p : [p.instrucao, ...(p.itens || [])].join(' ')
+  ));
+  const textoCompleto = [
+    e.resumo,
+    e.objetivo,
+    e.sistema,
+    ...(e.etiquetas || []),
+    ...(e.pre || []),
+    ...textoPassos,
+    ...(e.alertas || []),
+    ...(e.decisoes || []),
+    e.conclusao,
+    e.registros
+  ].filter(Boolean).join(' ');
+  return entrada(rotulo_etapa(e), nomes_grupos[e.grupo], textoCompleto, { etapa: e.id });
+}
+
 /**
  * Filtra, ordena por relevância e atualiza o contador de procedimentos exibidos em uma aba.
  */
@@ -478,14 +543,7 @@ function atualizar_resultados(grupo) {
     .map(e => {
       const el = document.getElementById(e.id);
       if (!porEtapa.has(e.id)) {
-        const item = entrada(
-          rotulo_etapa(e),
-          '',
-          [...(e.pre || []), ...e.passos.map(p => typeof p === 'string' ? p : [p.instrucao, ...(p.itens || [])].join(' '))].join(' '),
-          { etapa: e.id }
-        );
-        item.secao = nomes_grupos[grupo];
-        porEtapa.set(e.id, item);
+        porEtapa.set(e.id, criar_entrada_etapa(e));
       }
       return { el, pontos: relevancia(porEtapa.get(e.id), consulta) };
     })
@@ -507,6 +565,10 @@ function atualizar_resultados(grupo) {
  * para alimentar a aba de Pesquisa Global.
  */
 function indexarCentral() {
+  indice.length = 0;
+  for (const e of etapas) {
+    porEtapa.set(e.id, criar_entrada_etapa(e));
+  }
   indice.push(...porEtapa.values());
 
   for (const f of fontes) {
@@ -810,6 +872,55 @@ document.addEventListener('click', evento => {
 document.getElementById('reiniciar_empregador').addEventListener('click', () => {
   exibir_fluxo_empregador('inicio');
 });
+function aplicar_etapa_atualizada(etapaAtualizada, { manterAberto = false, reindexar = true } = {}) {
+  const idx = etapas.findIndex(item => item.id === etapaAtualizada.id);
+  if (idx >= 0) etapas[idx] = etapaAtualizada;
+  else etapas.push(etapaAtualizada);
+  mapa_etapas.set(etapaAtualizada.id, etapaAtualizada);
+  porEtapa.set(etapaAtualizada.id, criar_entrada_etapa(etapaAtualizada));
+
+  if (etapaAtualizada.grupo === 'empregador') {
+    exibir_fluxo_empregador(estado_empregador.destino, estado_empregador.historico, false);
+  } else {
+    const lista = document.getElementById(`etapas_${etapaAtualizada.grupo}`);
+    if (lista) {
+      const abertos = new Set(
+        Array.from(lista.querySelectorAll('details.procedimento[open]')).map(el => el.id)
+      );
+      if (manterAberto) abertos.add(etapaAtualizada.id);
+      const itens = etapas.filter(item => item.grupo === etapaAtualizada.grupo);
+      lista.innerHTML = itens.map(renderizar_etapa).join('');
+      for (const idAberto of abertos) {
+        const el = document.getElementById(idAberto);
+        if (el) el.open = true;
+      }
+      atualizar_resultados(etapaAtualizada.grupo);
+    }
+  }
+
+  if (reindexar) {
+    indexarCentral();
+    pesquisarCentral();
+  }
+}
+
+window.IZZI_PORTAL = {
+  etapas,
+  fontes,
+  nomes_grupos,
+  mapa_etapas,
+  mapa_fontes,
+  escapar_html,
+  validar_url_segura,
+  rotulo_etapa,
+  renderizar_acoes_icone,
+  aplicar_etapa_atualizada,
+  reconstruir_pesquisa: () => {
+    indexarCentral();
+    pesquisarCentral();
+  }
+};
+
 iniciar();
 indexarCentral();
 pesquisarCentral();
