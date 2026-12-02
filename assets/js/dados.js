@@ -76,7 +76,7 @@ window.DADOS_OPERACIONAIS = {
         "Na barra inferior, clicar em “Novo”.",
         "Informar o CNPJ da empresa.",
         "Realizar a autorização RFB solicitada pelo sistema.",
-        "Incluir o apelido da empresa no formato “(código dominio) | Nome da empresa”.",
+        "Incluir o apelido da empresa no formato “(código Domínio) | Nome da empresa”.",
         "Inserir o início das atividades da empresa (consultar no cartão CNPJ) e a primeira competência com a IZZI.",
         "Gravar o cadastro e acessar “Registro Contábil”.",
         "Marcar “Folha”, “Escrita Fiscal”, “Contabilidade” e “Registro”.",
@@ -204,7 +204,7 @@ window.DADOS_OPERACIONAIS = {
         "Fechar a aba de cadastro do grupo.",
         "Na barra lateral, acessar “Base de Clientes”.",
         "Clicar em “Nova” para cadastrar o cliente.",
-        "Informar o código (Dominio) da empresa.",
+        "Informar o código (Domínio) da empresa.",
         "Em “Gestão de Cliente”, selecionar o cliente que está sendo cadastrado.",
         "Informar o nome fantasia do cliente.",
         "Informar a razão social do cliente.",
@@ -251,7 +251,7 @@ window.DADOS_OPERACIONAIS = {
         {
           "instrucao": "Enviar uma mensagem ao cliente solicitando que salve o contato da IZZI para permitir a criação do grupo.",
           "mensagem": `Olá, (nome do cliente), tudo bem?
-Sou o Davi, do time de Sucesso do Cliente da IZZI e estou responsável pela criação do grupo para comunicação entre nós.
+Sou o Davi, do time de Sucesso do Cliente da IZZI, e estou responsável pela criação do grupo para comunicação entre nós.
 
 Para que eu consiga te incluir no grupo, pode salvar esse nosso contato, por gentileza?`
         },
@@ -312,18 +312,18 @@ Existe mais alguém que queira adicionar ao(s) grupo(s)?`
             "Login do Empregador Web."
           ],
           // Cole a mensagem oficial entre as crases. As quebras de linha serão preservadas.
-          "mensagem": `Para dar sequência precisaremos dos seguintes documentos:
+          "mensagem": `Para dar sequência, precisaremos dos seguintes documentos:
 
 - Contrato social
-- Contato da atual contabiliadade (telefone e e-mail)
-- Três útimas folhas de pagamento
+- Contato da atual contabilidade (telefone e e-mail)
+- Três últimas folhas de pagamento
 - Fichas de registro dos colaboradores
 - Login de acesso ao Empregador Web
 - Certificado digital`
         },
         {
           "instrucao": "Agendar a reunião de onboarding com o cliente.",
-          "mensagem": `Nosso próximo passo é agendarmos nossa reunião de onboarding, momento em que faremos a integração entre nossas empresas, (nome da empresa do cliente) e IZZI. A reunião será virtual, terá duração aproximada de uma hora e abordará os principais pontos da nossa parceria e os próximos passos.
+          "mensagem": `Nosso próximo passo é agendarmos nossa reunião de onboarding, momento em que faremos a integração entre nossas empresas: (nome da empresa do cliente) e IZZI. A reunião será virtual, terá duração aproximada de uma hora e abordará os principais pontos da nossa parceria e os próximos passos.
 
 Sugiro que a reunião aconteça no (dia da semana), (dia) de (mês), às
 (horário).`
@@ -513,8 +513,8 @@ Poderia, por gentileza, nos informar o melhor e-mail para enviarmos essa solicit
         {
           "instrucao": "Verificar nesses canais se o certificado digital foi enviado e seguir a orientação correspondente:",
           "itens": [
-            "Se encontrar o certificado: salvá-lo na pasta do CS no Drive.",
-            "Se não encontrar o certificado: solicitá-lo ao cliente e, após o recebimento, salvá-lo na pasta do CS no Drive."
+            "Se encontrar o certificado, salvá-lo na pasta do CS no Drive.",
+            "Se não encontrar o certificado, solicitá-lo ao cliente e, após o recebimento, salvá-lo na pasta do CS no Drive."
           ]
         }
       ],
@@ -597,7 +597,7 @@ Poderia, por gentileza, nos informar o melhor e-mail para enviarmos essa solicit
         "Dar dois cliques no certificado para abrir suas informações.",
       ],
       "alertas": [
-        "Se o certificado estiver vencido ou pertencer a outro CNPJ, solicitar a regularização ao responsável. (Paralegal)"
+        "Se o certificado estiver vencido ou pertencer a outro CNPJ, solicitar a regularização ao responsável (Paralegal)."
       ],
       "conclusao": "Período de validade conferido e CNPJ do certificado confirmado como pertencente ao cliente, ou pendência registrada para regularização.",
       "dependencias": ["certificado_instalacao"],
@@ -773,7 +773,7 @@ Poderia, por gentileza, nos informar o melhor e-mail para enviarmos essa solicit
       ],
       "passos": [
         "Em janela anônima, acessar o portal Conectividade Social da CAIXA.",
-        "Clicar em Acesse o “Conectividade Social ICP V2”.",
+        "Clicar em “Acesse o Conectividade Social ICP V2”.",
         "Clicar em “Registro” → “Registrar Certificado”.",
         "Selecionar o certificado da empresa e o perfil “Empresa”.",
         "Aceitar o contrato de registro e as confirmações necessárias; baixar o comprovante.",
