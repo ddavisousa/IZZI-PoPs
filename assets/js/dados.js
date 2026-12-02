@@ -964,13 +964,14 @@ Sugiro que a reunião aconteça no (dia da semana), (dia) de (mês), às
         "Atividades aplicáveis executadas e evidências disponíveis."
       ],
       "passos": [
-        "Verificar se os dados do cliente conferem entre Domínio, Base Unificada, Jornada do Cliente e Notion.",
-        "Confirmar se o grupo do cliente foi criado, os documentos foram solicitados e, quando aplicável, a contabilidade anterior foi contatada.",
-        "Verificar se o certificado digital está disponível, dentro da validade e vinculado ao CNPJ do cliente.",
-        "Confirmar se a IZZI recebeu as procurações necessárias no e-CAC, SPE, AgênciaNet e Conectividade Social, conforme o caso.",
-        "Quando o Empregador Web for necessário, conferir se o acesso e a procuração estão regularizados conforme o fluxograma.",
-        "Verificar se os comprovantes estão na pasta do cliente e se os controles refletem o que foi concluído e o que não se aplica.",
-        "Conferir se ainda há alguma atividade obrigatória em aberto. Se houver, registrar o responsável e a próxima ação. Se todas estiverem concluídas, encerrar o acompanhamento."
+        "Conferir o cadastro e o código da empresa na Domínio.",
+        "Conferir as planilhas Jornada do Cliente e Base Unificada.",
+        "Conferir o cadastro no Notion e as tarefas no Gestta.",
+        "Conferir o grupo do cliente e os documentos recebidos.",
+        "Conferir os e-mails enviados e recebidos, inclusive os da contabilidade anterior, quando aplicável.",
+        "Conferir na agenda a data e o horário do onboarding.",
+        "Confirmar se o onboarding foi realizado ou se ainda está pendente.",
+        "Conferir as pendências antes de encerrar a entrada do cliente."
       ],
       "conclusao": "Processo conferido e apto a encerramento, ou pendências mantidas abertas com responsável e motivo.",
       "registros": "Jornada do Cliente, Base Unificada, Notion e tarefas internas.",
