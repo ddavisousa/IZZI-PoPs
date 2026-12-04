@@ -20,3 +20,6 @@ Thumbs.db
 
 # Arquivos de conferência local
 tmp/
+
+# Scripts locais de configuração/carga do Supabase
+supabase/

@@ -112,6 +112,10 @@
         </div>
         <div class="topo_acoes">
           <span class="versao">Consolidação documental · versão de trabalho</span>
+          <div id="barra_editor" class="barra_editor" hidden>
+            <span class="badge_editor">Modo editor ativo</span>
+            <button id="sair_editor" class="botao" type="button">Sair do modo editor</button>
+          </div>
           <div id="ferramentas"></div>
           <button id="reiniciar_empregador" class="botao" type="button" hidden>
             Voltar ao início das perguntas
@@ -123,10 +127,11 @@
       <section id="painel_visao" class="painel ativo" aria-label="Visão geral">
         <div class="secao_titulo">
           <h2>Mapa do processo</h2>
+          <div class="acoes_secao" data-acoes-secao="visao_mapa"></div>
         </div>
 
         <!-- Botões de atalho rápido para cada uma das 5 fases -->
-        <div class="fluxo">
+        <div class="fluxo" data-secao-editavel="visao_mapa">
           <button class="fase" data-destino="cadastro">
             <span class="fase_num">FASE 01</span>
             <strong>Entrada e cadastros</strong>
@@ -156,36 +161,49 @@
 
         <!-- Cartões de fluxo principal e ramos/exceções -->
         <div class="dividido">
-          <div class="cartao">
-            <h3>Sequência sugerida</h3>
-            <ol class="sequencia_inicio">
-              <li>Conferir a entrada no Slack e validar o CNPJ.</li>
-              <li>Cadastrar na Domínio e atualizar Base Unificada, Jornada e Notion.</li>
-              <li>Criar o grupo, solicitar documentos e abrir as tarefas no Gestta.</li>
-              <li>Quando aplicável, contatar a contabilidade anterior. Concluir o cadastro na Domínio.</li>
-              <li>Localizar o certificado, instalar quando necessário e conferir validade e CNPJ.</li>
-              <li>Providenciar as procurações aplicáveis ao cliente.</li>
-              <li>Verificar a necessidade do Empregador Web e regularizar o acesso e a procuração.</li>
-              <li>Conferir registros e comprovantes antes de concluir a entrada.</li>
-            </ol>
-            <p>Acompanhe as pendências desde o início. Enquanto aguarda um retorno, avance nas atividades independentes.</p>
+          <div class="cartao" data-secao-editavel="visao_sequencia">
+            <div class="cabecalho_cartao">
+              <h3>Sequência sugerida</h3>
+              <div class="acoes_secao" data-acoes-secao="visao_sequencia"></div>
+            </div>
+            <div class="corpo_secao">
+              <ol class="sequencia_inicio">
+                <li>Conferir a entrada no Slack e validar o CNPJ.</li>
+                <li>Cadastrar na Domínio e atualizar Base Unificada, Jornada e Notion.</li>
+                <li>Criar o grupo, solicitar documentos e abrir as tarefas no Gestta.</li>
+                <li>Quando aplicável, contatar a contabilidade anterior. Concluir o cadastro na Domínio.</li>
+                <li>Localizar o certificado, instalar quando necessário e conferir validade e CNPJ.</li>
+                <li>Providenciar as procurações aplicáveis ao cliente.</li>
+                <li>Verificar a necessidade do Empregador Web e regularizar o acesso e a procuração.</li>
+                <li>Conferir registros e comprovantes antes de concluir a entrada.</li>
+              </ol>
+              <p>Acompanhe as pendências desde o início. Enquanto aguarda um retorno, avance nas atividades independentes.</p>
+            </div>
           </div>
-          <div class="cartao situacoes_inicio">
-            <h3>Situações especiais</h3>
-            <details><summary>O gov.br pediu confirmação?</summary><p>Solicite a confirmação ao representante autorizado. Enquanto aguarda, adiante a AgênciaNet ou o Conectividade Social quando aplicáveis e autorizados.</p></details>
-            <details><summary>O cliente está fora do DF?</summary><p>Pule a etapa 3.3, específica da AgênciaNet do Distrito Federal. Confira as demais procurações aplicáveis ao cliente.</p></details>
-            <details><summary>Não consegue acessar o cadastro do cliente no Empregador Web?</summary><p>Abra a seção “Empregador Web” e selecione a opção que descreve a situação do cliente. O fluxograma indica como prosseguir, inclusive quando for necessário desabilitar o gestor anterior.</p></details>
+          <div class="cartao situacoes_inicio" data-secao-editavel="visao_situacoes">
+            <div class="cabecalho_cartao">
+              <h3>Situações especiais</h3>
+              <div class="acoes_secao" data-acoes-secao="visao_situacoes"></div>
+            </div>
+            <div class="corpo_secao">
+              <details><summary>O gov.br pediu confirmação?</summary><p>Solicite a confirmação ao representante autorizado. Enquanto aguarda, adiante a AgênciaNet ou o Conectividade Social quando aplicáveis e autorizados.</p></details>
+              <details><summary>O cliente está fora do DF?</summary><p>Pule a etapa 3.3, específica da AgênciaNet do Distrito Federal. Confira as demais procurações aplicáveis ao cliente.</p></details>
+              <details><summary>Não consegue acessar o cadastro do cliente no Empregador Web?</summary><p>Abra a seção “Empregador Web” e selecione a opção que descreve a situação do cliente. O fluxograma indica como prosseguir, inclusive quando for necessário desabilitar o gestor anterior.</p></details>
+            </div>
           </div>
         </div>
 
         <div class="secao_titulo">
-          <h2>Como utilizar</h2>
+          <h2 id="titulo_como_utilizar">Como utilizar</h2>
+          <div class="acoes_secao" data-acoes-secao="visao_como_utilizar"></div>
         </div>
-        <div class="cartao">
-          <p>Abra uma fase no menu lateral. Pesquise por nome, sistema, documento ou expressão do procedimento. Expanda
-            uma etapa para consultar pré-requisitos, sequência, pontos de decisão, critérios de conclusão e fonte. A
-            Central de Processos IZZI é voltada ao aprendizado e ao entendimento dos processos do time de CS. Ela
-            permite praticar o acompanhamento <strong>sem gravar dados de cliente</strong>.</p>
+        <div class="cartao" data-secao-editavel="visao_como_utilizar">
+          <div class="corpo_secao">
+            <p>Abra uma fase no menu lateral. Pesquise por nome, sistema, documento ou expressão do procedimento. Expanda
+              uma etapa para consultar pré-requisitos, sequência, pontos de decisão, critérios de conclusão e fonte. A
+              Central de Processos IZZI é voltada ao aprendizado e ao entendimento dos processos do time de CS. Ela
+              permite praticar o acompanhamento <strong>sem gravar dados de cliente</strong>.</p>
+          </div>
         </div>
       </section>
 
@@ -278,66 +296,86 @@
         <div class="secao_titulo">
           <h2>Informações</h2>
         </div>
-        <article class="painel_texto" aria-labelledby="titulo_ecac">
-          <h2 id="titulo_ecac">O que é o e-CAC?</h2>
-          <p>O <strong>e-CAC (Centro Virtual de Atendimento ao Contribuinte)</strong> é o portal online da Receita Federal do Brasil que permite a pessoas físicas e jurídicas consultar sua situação fiscal e realizar serviços tributários pela internet, sem precisar ir a uma unidade física.</p>
-          <h3>Principais funções</h3>
-          <ul>
-            <li><strong>Declarações e malha fina:</strong> acompanhar o processamento da declaração do Imposto de Renda, consultar pendências e emitir recibos e extratos.</li>
-            <li><strong>Débitos e regularização:</strong> verificar pendências fiscais, solicitar ou acompanhar parcelamentos e emitir guias de pagamento, como o DARF.</li>
-            <li><strong>Comunicação e processos:</strong> ler mensagens oficiais na caixa postal, acompanhar processos e consultar informações sobre a situação fiscal.</li>
-            <li><strong>Procurações e obrigações:</strong> cadastrar e consultar procurações eletrônicas e acessar serviços relacionados a obrigações tributárias, como a DCTFWeb.</li>
-          </ul>
-          <h3 id="titulo_ecac_cs">Como o time CS utiliza o e-CAC?</h3>
-          <p>O time de Sucesso do Cliente (CS) utiliza o e-CAC para realizar as autorizações de acesso necessárias à atuação da IZZI em nome da empresa do cliente. Por meio dessas autorizações, a empresa concede à IZZI permissão para acessar os serviços autorizados, consultar informações e emitir os documentos necessários à execução dos serviços contratados.</p>
-          <p>O CS também realiza autorizações para empresas terceiras contratadas pelo cliente. Por exemplo, quando o cliente contrata uma empresa de segurança do trabalho, o time providencia as permissões necessárias para que essa prestadora possa executar suas atividades nos serviços abrangidos pela autorização.</p>
-          <p>Em cada caso, o CS deve conferir a empresa do cliente, o CNPJ de quem receberá a autorização, os serviços a serem liberados e o prazo de validade, conforme a contratação e a orientação do responsável. Após a conclusão, deve salvar o comprovante e atualizar os controles de acompanhamento.</p>
-          <p>Acesso ao sistema: <a href="https://cav.receita.fazenda.gov.br/autenticacao/login" target="_blank" rel="noopener noreferrer">cav.receita.fazenda.gov.br</a>.</p>
+        <article class="painel_texto" aria-labelledby="titulo_ecac" data-secao-editavel="info_ecac">
+          <div class="cabecalho_cartao">
+            <h2 id="titulo_ecac">O que é o e-CAC?</h2>
+            <div class="acoes_secao" data-acoes-secao="info_ecac"></div>
+          </div>
+          <div class="corpo_secao">
+            <p>O <strong>e-CAC (Centro Virtual de Atendimento ao Contribuinte)</strong> é o portal online da Receita Federal do Brasil que permite a pessoas físicas e jurídicas consultar sua situação fiscal e realizar serviços tributários pela internet, sem precisar ir a uma unidade física.</p>
+            <h3>Principais funções</h3>
+            <ul>
+              <li><strong>Declarações e malha fina:</strong> acompanhar o processamento da declaração do Imposto de Renda, consultar pendências e emitir recibos e extratos.</li>
+              <li><strong>Débitos e regularização:</strong> verificar pendências fiscais, solicitar ou acompanhar parcelamentos e emitir guias de pagamento, como o DARF.</li>
+              <li><strong>Comunicação e processos:</strong> ler mensagens oficiais na caixa postal, acompanhar processos e consultar informações sobre a situação fiscal.</li>
+              <li><strong>Procurações e obrigações:</strong> cadastrar e consultar procurações eletrônicas e acessar serviços relacionados a obrigações tributárias, como a DCTFWeb.</li>
+            </ul>
+            <h3 id="titulo_ecac_cs">Como o time CS utiliza o e-CAC?</h3>
+            <p>O time de Sucesso do Cliente (CS) utiliza o e-CAC para realizar as autorizações de acesso necessárias à atuação da IZZI em nome da empresa do cliente. Por meio dessas autorizações, a empresa concede à IZZI permissão para acessar os serviços autorizados, consultar informações e emitir os documentos necessários à execução dos serviços contratados.</p>
+            <p>O CS também realiza autorizações para empresas terceiras contratadas pelo cliente. Por exemplo, quando o cliente contrata uma empresa de segurança do trabalho, o time providencia as permissões necessárias para que essa prestadora possa executar suas atividades nos serviços abrangidos pela autorização.</p>
+            <p>Em cada caso, o CS deve conferir a empresa do cliente, o CNPJ de quem receberá a autorização, os serviços a serem liberados e o prazo de validade, conforme a contratação e a orientação do responsável. Após a conclusão, deve salvar o comprovante e atualizar os controles de acompanhamento.</p>
+            <p>Acesso ao sistema: <a href="https://cav.receita.fazenda.gov.br/autenticacao/login" target="_blank" rel="noopener noreferrer">cav.receita.fazenda.gov.br</a>.</p>
+          </div>
         </article>
-        <article class="painel_texto" aria-labelledby="titulo_spe">
-          <h2 id="titulo_spe">O que é o SPE?</h2>
-          <p>O <strong>SPE (Sistema de Procuração Eletrônica)</strong> permite que o empregador autorize uma pessoa ou empresa a representá-lo nos serviços do <strong>FGTS Digital</strong> e do <strong>Domicílio Eletrônico Trabalhista (DET)</strong>. A procuração define quem poderá atuar, quais serviços estarão disponíveis e por quanto tempo a autorização será válida.</p>
-          <h3>Principais funções</h3>
-          <ul>
-            <li><strong>Criar procurações:</strong> conceder poderes a uma pessoa física ou jurídica para atuar em nome do empregador.</li>
-            <li><strong>Definir serviços e validade:</strong> selecionar os serviços autorizados e o período de vigência da procuração.</li>
-            <li><strong>Gerenciar autorizações:</strong> consultar procurações concedidas e recebidas, incluir serviços, prorrogar a vigência ou revogar poderes, conforme as opções disponíveis.</li>
-            <li><strong>Substabelecer poderes:</strong> permitir que o procurador repasse os poderes recebidos a outro representante, somente quando houver autorização do empregador.</li>
-          </ul>
-          <h3>Como o time CS utiliza o SPE?</h3>
-          <p>No processo de entrada do cliente, o CS utiliza o SPE para providenciar a procuração que autoriza a IZZI a atuar no FGTS Digital e no DET. Essa liberação permite que as equipes responsáveis executem os serviços autorizados em nome do cliente.</p>
-          <p>O CS confere o CNPJ do cliente e da IZZI, os poderes e a vigência, conclui a assinatura e confirma a emissão da procuração. Em seguida, salva o documento e atualiza os controles internos.</p>
-          <p>Acesso ao sistema: <a href="https://spe.sistema.gov.br/" target="_blank" rel="noopener noreferrer">spe.sistema.gov.br</a>.</p>
+        <article class="painel_texto" aria-labelledby="titulo_spe" data-secao-editavel="info_spe">
+          <div class="cabecalho_cartao">
+            <h2 id="titulo_spe">O que é o SPE?</h2>
+            <div class="acoes_secao" data-acoes-secao="info_spe"></div>
+          </div>
+          <div class="corpo_secao">
+            <p>O <strong>SPE (Sistema de Procuração Eletrônica)</strong> permite que o empregador autorize uma pessoa ou empresa a representá-lo nos serviços do <strong>FGTS Digital</strong> e do <strong>Domicílio Eletrônico Trabalhista (DET)</strong>. A procuração define quem poderá atuar, quais serviços estarão disponíveis e por quanto tempo a autorização será válida.</p>
+            <h3>Principais funções</h3>
+            <ul>
+              <li><strong>Criar procurações:</strong> conceder poderes a uma pessoa física ou jurídica para atuar em nome do empregador.</li>
+              <li><strong>Definir serviços e validade:</strong> selecionar os serviços autorizados e o período de vigência da procuração.</li>
+              <li><strong>Gerenciar autorizações:</strong> consultar procurações concedidas e recebidas, incluir serviços, prorrogar a vigência ou revogar poderes, conforme as opções disponíveis.</li>
+              <li><strong>Substabelecer poderes:</strong> permitir que o procurador repasse os poderes recebidos a outro representante, somente quando houver autorização do empregador.</li>
+            </ul>
+            <h3>Como o time CS utiliza o SPE?</h3>
+            <p>No processo de entrada do cliente, o CS utiliza o SPE para providenciar a procuração que autoriza a IZZI a atuar no FGTS Digital e no DET. Essa liberação permite que as equipes responsáveis executem os serviços autorizados em nome do cliente.</p>
+            <p>O CS confere o CNPJ do cliente e da IZZI, os poderes e a vigência, conclui a assinatura e confirma a emissão da procuração. Em seguida, salva o documento e atualiza os controles internos.</p>
+            <p>Acesso ao sistema: <a href="https://spe.sistema.gov.br/" target="_blank" rel="noopener noreferrer">spe.sistema.gov.br</a>.</p>
+          </div>
         </article>
-        <article class="painel_texto" aria-labelledby="titulo_conectividade">
-          <h2 id="titulo_conectividade">O que é o Conectividade Social?</h2>
-          <p>O <strong>Conectividade Social ICP V2</strong> é o canal eletrônico da CAIXA para troca de informações entre empregadores e a instituição, com serviços relacionados ao <strong>FGTS</strong>. Permite enviar arquivos, receber mensagens e consultar informações, conforme o perfil e os poderes de acesso.</p>
-          <h3>Principais funções</h3>
-          <ul>
-            <li><strong>Caixa Postal:</strong> enviar e receber arquivos, comunicados e informações da CAIXA.</li>
-            <li><strong>Consultas e relatórios:</strong> obter extratos, saldos e relatórios das contas vinculadas do FGTS.</li>
-            <li><strong>Regularização de informações:</strong> solicitar retificações de dados de trabalhadores e empregadores, conforme os serviços disponíveis.</li>
-            <li><strong>Procurações eletrônicas:</strong> conceder, consultar, renovar ou revogar poderes para que terceiros utilizem os serviços em nome do empregador.</li>
-          </ul>
-          <h3>Como o time CS utiliza o Conectividade Social?</h3>
-          <p>No processo de entrada do cliente, o CS providencia o registro do certificado, quando necessário, e a procuração eletrônica em favor da IZZI. Essa liberação permite que o Departamento Pessoal (DP) atue nos serviços autorizados do canal e atenda às demandas do cliente junto à CAIXA.</p>
-          <p>O CS confere o CNPJ do cliente e da IZZI, os serviços liberados e a validade. Após concluir e conferir a procuração, salva o comprovante e atualiza os controles internos.</p>
-          <p>A procuração do Conectividade Social é específica desse canal. Para acesso ao FGTS Digital e ao DET, deve ser providenciada a autorização correspondente no SPE.</p>
-          <p>Acesso ao sistema: <a href="https://conectividadesocialv2.caixa.gov.br/" target="_blank" rel="noopener noreferrer">conectividadesocialv2.caixa.gov.br</a>.</p>
+        <article class="painel_texto" aria-labelledby="titulo_conectividade" data-secao-editavel="info_conectividade">
+          <div class="cabecalho_cartao">
+            <h2 id="titulo_conectividade">O que é o Conectividade Social?</h2>
+            <div class="acoes_secao" data-acoes-secao="info_conectividade"></div>
+          </div>
+          <div class="corpo_secao">
+            <p>O <strong>Conectividade Social ICP V2</strong> é o canal eletrônico da CAIXA para troca de informações entre empregadores e a instituição, com serviços relacionados ao <strong>FGTS</strong>. Permite enviar arquivos, receber mensagens e consultar informações, conforme o perfil e os poderes de acesso.</p>
+            <h3>Principais funções</h3>
+            <ul>
+              <li><strong>Caixa Postal:</strong> enviar e receber arquivos, comunicados e informações da CAIXA.</li>
+              <li><strong>Consultas e relatórios:</strong> obter extratos, saldos e relatórios das contas vinculadas do FGTS.</li>
+              <li><strong>Regularização de informações:</strong> solicitar retificações de dados de trabalhadores e empregadores, conforme os serviços disponíveis.</li>
+              <li><strong>Procurações eletrônicas:</strong> conceder, consultar, renovar ou revogar poderes para que terceiros utilizem os serviços em nome do empregador.</li>
+            </ul>
+            <h3>Como o time CS utiliza o Conectividade Social?</h3>
+            <p>No processo de entrada do cliente, o CS providencia o registro do certificado, quando necessário, e a procuração eletrônica em favor da IZZI. Essa liberação permite que o Departamento Pessoal (DP) atue nos serviços autorizados do canal e atenda às demandas do cliente junto à CAIXA.</p>
+            <p>O CS confere o CNPJ do cliente e da IZZI, os serviços liberados e a validade. Após concluir e conferir a procuração, salva o comprovante e atualiza os controles internos.</p>
+            <p>A procuração do Conectividade Social é específica desse canal. Para acesso ao FGTS Digital e ao DET, deve ser providenciada a autorização correspondente no SPE.</p>
+            <p>Acesso ao sistema: <a href="https://conectividadesocialv2.caixa.gov.br/" target="_blank" rel="noopener noreferrer">conectividadesocialv2.caixa.gov.br</a>.</p>
+          </div>
         </article>
-        <article class="painel_texto" aria-labelledby="titulo_agencianet">
-          <h2 id="titulo_agencianet">O que é a AgênciaNet?</h2>
-          <p>A <strong>AgênciaNet (Agênci@net)</strong> é um portal da Receita do Distrito Federal que reúne acessos a serviços tributários e permite cadastrar procurações eletrônicas. Por meio dessas autorizações, o contribuinte pode conceder poderes para que outra pessoa ou empresa o represente perante o Fisco do DF.</p>
-          <h3>Principais funções</h3>
-          <ul>
-            <li><strong>Procurações eletrônicas:</strong> cadastrar ou revogar autorizações de representação do contribuinte.</li>
-            <li><strong>Conferência de procurações:</strong> consultar recibos, situação e poderes concedidos ao representante.</li>
-            <li><strong>Serviços tributários:</strong> acessar serviços como certidão negativa, DAR avulso de ICMS e sistema de gestão do ISS, conforme a disponibilidade e as permissões de acesso.</li>
-          </ul>
-          <h3>Como o time CS utiliza a AgênciaNet?</h3>
-          <p>Para os clientes do Distrito Federal aos quais o procedimento se aplica, o CS providencia a procuração eletrônica em favor da IZZI. Essa autorização permite que as equipes responsáveis atuem nos serviços fiscais do DF abrangidos pelos poderes concedidos.</p>
-          <p>O CS confere o CNPJ e a inscrição no Cadastro Fiscal do Distrito Federal (CF/DF) do cliente, os dados da IZZI, os poderes e a validade. Após concluir o cadastro, confirma a situação da procuração, salva o comprovante e atualiza os controles internos.</p>
-          <p>Acesso ao sistema: <a href="https://agnet.fazenda.df.gov.br/" target="_blank" rel="noopener noreferrer">agnet.fazenda.df.gov.br</a>.</p>
+        <article class="painel_texto" aria-labelledby="titulo_agencianet" data-secao-editavel="info_agencianet">
+          <div class="cabecalho_cartao">
+            <h2 id="titulo_agencianet">O que é a AgênciaNet?</h2>
+            <div class="acoes_secao" data-acoes-secao="info_agencianet"></div>
+          </div>
+          <div class="corpo_secao">
+            <p>A <strong>AgênciaNet (Agênci@net)</strong> é um portal da Receita do Distrito Federal que reúne acessos a serviços tributários e permite cadastrar procurações eletrônicas. Por meio dessas autorizações, o contribuinte pode conceder poderes para que outra pessoa ou empresa o represente perante o Fisco do DF.</p>
+            <h3>Principais funções</h3>
+            <ul>
+              <li><strong>Procurações eletrônicas:</strong> cadastrar ou revogar autorizações de representação do contribuinte.</li>
+              <li><strong>Conferência de procurações:</strong> consultar recibos, situação e poderes concedidos ao representante.</li>
+              <li><strong>Serviços tributários:</strong> acessar serviços como certidão negativa, DAR avulso de ICMS e sistema de gestão do ISS, conforme a disponibilidade e as permissões de acesso.</li>
+            </ul>
+            <h3>Como o time CS utiliza a AgênciaNet?</h3>
+            <p>Para os clientes do Distrito Federal aos quais o procedimento se aplica, o CS providencia a procuração eletrônica em favor da IZZI. Essa autorização permite que as equipes responsáveis atuem nos serviços fiscais do DF abrangidos pelos poderes concedidos.</p>
+            <p>O CS confere o CNPJ e a inscrição no Cadastro Fiscal do Distrito Federal (CF/DF) do cliente, os dados da IZZI, os poderes e a validade. Após concluir o cadastro, confirma a situação da procuração, salva o comprovante e atualiza os controles internos.</p>
+            <p>Acesso ao sistema: <a href="https://agnet.fazenda.df.gov.br/" target="_blank" rel="noopener noreferrer">agnet.fazenda.df.gov.br</a>.</p>
+          </div>
         </article>
       </section>
 
@@ -370,8 +408,114 @@
         tem fins informativos e não contém dados de clientes nem credenciais.</footer>
     </main>
   </div>
-  <!-- Base de dados operacionais e lógica da aplicação -->
+  <!-- Modal: Solicitação de senha de acesso para edição / histórico -->
+  <dialog id="modal_senha" class="modal_sistema" closedby="any" aria-labelledby="modal_senha_titulo">
+    <div class="modal_cabecalho">
+      <h1 id="modal_senha_titulo">Acesso de edição</h1>
+      <button type="button" class="botao_fechar_modal" data-fechar-modal="modal_senha" aria-label="Fechar janela de senha">✕</button>
+    </div>
+    <form id="form_senha" class="modal_corpo" novalidate>
+      <p class="modal_descricao">Informe a senha de acesso compartilhada para editar os procedimentos e consultar o histórico de alterações.</p>
+      <div class="campo_form">
+        <label for="senha_editor">Senha de acesso <span aria-hidden="true">*</span></label>
+        <div class="campo_senha_linha">
+          <input id="senha_editor" name="password" type="password" autocomplete="current-password" required enterkeyhint="done" data-error="erro_senha">
+          <button id="alternar_visibilidade_senha" class="botao_olho" type="button" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button>
+        </div>
+        <div id="erro_senha" class="msg_erro" role="alert"></div>
+      </div>
+      <div class="modal_rodape">
+        <button type="button" class="botao" data-fechar-modal="modal_senha">Cancelar</button>
+        <button type="submit" id="btn_confirmar_senha" class="botao primario">Desbloquear edição</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal: Editor estruturado de procedimentos e seções -->
+  <dialog id="modal_editor" class="modal_sistema modal_largo" closedby="none" aria-labelledby="modal_editor_titulo">
+    <div class="modal_cabecalho">
+      <div>
+        <span id="modal_editor_subtitulo" class="modal_subtitulo"></span>
+        <h1 id="modal_editor_titulo">Editar procedimento</h1>
+      </div>
+      <button type="button" class="botao_fechar_modal" data-solicitar-fechar-editor aria-label="Fechar editor">✕</button>
+    </div>
+    <form id="form_editor" class="modal_corpo" novalidate>
+      <div id="editor_campos" class="editor_campos"></div>
+
+      <fieldset class="editor_meta">
+        <legend>Registro da alteração</legend>
+        <div class="editor_grid_2">
+          <div class="campo_form">
+            <label for="editor_responsavel">Seu nome (opcional)</label>
+            <input id="editor_responsavel" name="responsavel" type="text" autocomplete="name" maxlength="80" placeholder="Ex.: Davi">
+          </div>
+          <div class="campo_form">
+            <label for="editor_observacao">Resumo da alteração (opcional)</label>
+            <input id="editor_observacao" name="observacao" type="text" maxlength="140" placeholder="Ex.: Atualizado link e prazo do portal">
+          </div>
+        </div>
+      </fieldset>
+
+      <div id="erro_editor" class="msg_erro" role="alert"></div>
+
+      <div id="confirmar_descarte" class="confirmar_descarte" aria-hidden="true">
+        <span id="confirmar_descarte_msg">Há alterações não salvas. Deseja descartar?</span>
+        <div class="confirmar_descarte_acoes">
+          <button type="button" id="btn_descartar_edicao" class="botao perigo" aria-describedby="confirmar_descarte_msg">Descartar alterações</button>
+          <button type="button" id="btn_continuar_edicao" class="botao">Continuar editando</button>
+        </div>
+      </div>
+
+      <div class="modal_rodape">
+        <button type="button" class="botao" data-solicitar-fechar-editor>Cancelar</button>
+        <button type="submit" id="btn_salvar_editor" class="botao primario">Salvar alterações</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal: Histórico de versões e restauração -->
+  <dialog id="modal_historico" class="modal_sistema modal_largo" closedby="any" aria-labelledby="modal_historico_titulo">
+    <div class="modal_cabecalho">
+      <div>
+        <span id="modal_historico_subtitulo" class="modal_subtitulo"></span>
+        <h1 id="modal_historico_titulo">Histórico de alterações</h1>
+      </div>
+      <button type="button" class="botao_fechar_modal" data-fechar-modal="modal_historico" aria-label="Fechar histórico">✕</button>
+    </div>
+    <div class="modal_corpo">
+      <div id="historico_status" class="historico_status" role="status"></div>
+      <div id="historico_lista" class="historico_lista"></div>
+      <div class="modal_rodape">
+        <button type="button" class="botao" data-fechar-modal="modal_historico">Fechar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="anunciador_status" class="visually-hidden" aria-live="polite"></div>
+
+  <!-- Sprite SVG reutilizável para ícones de edição e histórico -->
+  <svg hidden aria-hidden="true">
+    <symbol id="izzi-icone-editar" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9" />
+        <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+      </g>
+    </symbol>
+    <symbol id="izzi-icone-historico" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+        <path d="M3 3v5h5" />
+        <path d="M12 7v5l3 2" />
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- Base de dados operacionais, integração Supabase e lógica da aplicação -->
   <script src="assets/js/dados.js"></script>
+  <script src="assets/js/supabase-config.js"></script>
+  <script src="assets/js/editor-supabase.js"></script>
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/editor-ui.js"></script>
 </body>
 </html>
