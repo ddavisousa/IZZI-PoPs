@@ -20,6 +20,7 @@ const fluxosPorEtapa = new Map(fluxosPesquisa.map(fluxo => [fluxo.etapa, fluxo.u
 
 // Armazena o termo de busca digitado em cada aba de fase
 const filtros = Object.create(null);
+const iconeCopiar = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
 
 // Mapeamento dos identificadores internos de grupo para seus nomes legíveis
 const nomes_grupos = {
@@ -204,7 +205,7 @@ function quadro_procuradora() {
 
   const linhas = campos.map(([nome, valor]) => {
     const titulo = escapar_html(titulos[nome] || nome);
-    return `<div><dt>${titulo}</dt><dd><span>${escapar_html(valor)}</span> <button type="button" class="copiar_cnpj" data-copiar-procuradora aria-label="Copiar ${titulo}" title="Copiar ${titulo}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></dd></div>`;
+    return `<div><dt>${titulo}</dt><dd><span>${escapar_html(valor)}</span> <button type="button" class="copiar_cnpj" data-copiar-procuradora aria-label="Copiar ${titulo}" title="Copiar ${titulo}">${iconeCopiar}</button></dd></div>`;
   }).join('');
 
   return `<section class="campo quadro_procuradora"><span class="rotulo">Dados da IZZI</span><dl>${linhas}</dl><span role="status"></span></section>`;
@@ -246,7 +247,9 @@ async function copiar_procuradora(botao) {
 function renderizar_passo(passo) {
   if (typeof passo === 'string') return `<li>${escapar_html(passo)}</li>`;
   if (passo.url) {
-    return `<li>${escapar_html(passo.instrucao)} <a href="${escapar_html(passo.url)}" target="_blank" rel="noopener noreferrer">${escapar_html(passo.rotulo)} ↗</a></li>`;
+    const rotulo = escapar_html(passo.rotulo);
+    const url = escapar_html(passo.url);
+    return `<li>${escapar_html(passo.instrucao)} <a href="${url}" target="_blank" rel="noopener noreferrer">${rotulo} ↗</a>&nbsp;<button type="button" class="copiar_cnpj" data-copiar-link="${url}" aria-label="Copiar link de ${rotulo}" title="Copiar link">${iconeCopiar}</button></li>`;
   }
   if (passo.critico) return `<li>${escapar_html(passo.instrucao)} <small title="Seguir exatamente a sequência e as opções indicadas." style="color: #9a6700; font-weight: 600; white-space: nowrap;">• Atenção</small></li>`;
 
@@ -670,25 +673,26 @@ function filtrar_fontes(termo) {
 }
 
 /**
- * Copia o CNPJ da IZZI ou o e-mail do DP para a área de transferência e dá feedback visual por 2 segundos.
+ * Copia o valor indicado e confirma a ação no próprio botão.
  */
-async function copiar_cnpj(botao) {
+async function copiar_valor(botao) {
+  const link = botao.dataset.copiarLink;
   const email = botao.hasAttribute('data-copiar-email');
-  const cnpj = email ? 'dp@izzicontabil.com.br' : '30.182.037/0001-49';
-  const rotulo = email ? 'Copiar e-mail do DP' : 'Copiar CNPJ da IZZI';
-  const sucesso = email ? 'E-mail copiado' : 'CNPJ copiado';
+  const valor = link || (email ? 'dp@izzicontabil.com.br' : '30.182.037/0001-49');
+  const rotulo = botao.getAttribute('aria-label');
+  const sucesso = link ? 'Link copiado' : email ? 'E-mail copiado' : 'CNPJ copiado';
   let copiado = false;
 
   try {
     if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(cnpj);
+      await navigator.clipboard.writeText(valor);
       copiado = true;
     }
   } catch (e) { }
 
   if (!copiado) {
     const campo = document.createElement('textarea');
-    campo.value = cnpj;
+    campo.value = valor;
     campo.style.position = 'fixed';
     campo.style.opacity = '0';
     document.body.appendChild(campo);
@@ -706,7 +710,7 @@ async function copiar_cnpj(botao) {
     setTimeout(() => {
       delete botao.dataset.copiado;
       botao.setAttribute('aria-label', rotulo);
-      botao.title = rotulo;
+      botao.title = link ? 'Copiar link' : rotulo;
     }, 2000);
   } else {
     botao.title = 'Não foi possível copiar';
@@ -730,9 +734,9 @@ function iniciar() {
       return;
     }
 
-    const copiar = ev.target.closest('[data-copiar-cnpj]');
+    const copiar = ev.target.closest('[data-copiar-cnpj], [data-copiar-link]');
     if (copiar) {
-      copiar_cnpj(copiar);
+      if (!copiar.dataset.copiado) copiar_valor(copiar);
       return;
     }
 
