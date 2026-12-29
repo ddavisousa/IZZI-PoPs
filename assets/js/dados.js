@@ -804,6 +804,73 @@ Poderia, por gentileza, nos informar o melhor e-mail para enviarmos essa solicit
       "url_documentada": "https://www.caixa.gov.br/empresa/conectividade-social/Paginas/default.aspx"
     },
     {
+      "id": "procuracao_fapweb",
+      "numero": "3.5",
+      "titulo": "FapWeb - criar procuração eletrônica",
+      "grupo": "procuracoes",
+      "resumo": "Vincular a empresa no gov.br e conceder à IZZI acesso ao FAP do cliente.",
+      "objetivo": "Permitir que a IZZI consulte e gerencie as informações do Fator Acidentário de Prevenção (FAP) do cliente sem precisar usar o certificado digital da empresa a cada acesso.",
+      "sistema": "FapWeb",
+      "fontes": [
+        "certificado",
+        "gov"
+      ],
+      "etiquetas": [
+        "Procuração"
+      ],
+      "responsaveis": [
+        "Analistas, assistentes e estagiários de CS."
+      ],
+      "ferramentas": [
+        "Gestta Messenger",
+        "Planilha “FapWeb”",
+        "Site do FAP"
+      ],
+      "pre": [
+        "Certificado digital válido do cliente, disponível para autenticação.",
+        "Raiz do CNPJ da IZZI (oito primeiros dígitos) — 30182037."
+      ],
+      "passos": [
+        "Baixar o certificado digital do cliente e conferir o CNPJ e a validade.",
+        {
+          "instrucao": "Em uma janela anônima, acessar o",
+          "url": "https://empresas.acesso.gov.br/",
+          "rotulo": "Vincular e-CNPJ"
+        },
+        "Entrar com o certificado digital do cliente.",
+        "Clicar em “Vincular empresa do e-CNPJ”.",
+        "Conferir a empresa e clicar em “Vincular”.",
+        {
+          "instrucao": "Em uma nova guia da mesma janela anônima, abrir a página do FAP:",
+          "url": "https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social/saude-e-seguranca-do-trabalhador/fap",
+          "rotulo": "Abrir página do FAP"
+        },
+        "Rolar a página até encontrar “Acesse o FAP”.",
+        "Clicar em “Acesse o FAP”.",
+        "Selecionar “Entrar com gov.br”.",
+        "Autenticar-se com o certificado digital do cliente.",
+        "Abrir “Procurações Eletrônicas”.",
+        "Clicar em “+ Incluir procuração”.",
+        "Em “Tipo de procuração”, selecionar “Concessão de acesso”.",
+        "Em “CNPJ Raiz do Outorgante”, selecionar a empresa do cliente vinculada no gov.br.",
+        "Em “CNPJ Raiz do Outorgado”, informar a raiz do CNPJ da IZZI (30182037).",
+        "Em “Data de início”, informar a data de hoje. Em “Data de fim”, informar a data correspondente daqui a cinco anos.",
+        "Revisar os CNPJs e a vigência, clicar em “Salvar” e conferir se a procuração aparece na lista."
+      ],
+      "decisoes": [
+        "Se a empresa já estiver vinculada, conferir o CNPJ e seguir para o passo 6.",
+        "Se a empresa não aparecer como outorgante, conferir o certificado e o vínculo no gov.br. Se o problema persistir, registrar a mensagem na planilha “FapWeb” e manter a atividade pendente."
+      ],
+      "alertas": [
+        "O cliente concede o acesso (outorgante) e a IZZI recebe o acesso (outorgada). Confira os dois campos antes de salvar."
+      ],
+      "conclusao": "Procuração listada no FapWeb com o cliente como outorgante, a IZZI como outorgada e a vigência conferida.",
+      "registros": "Atualizar a planilha “FapWeb” com o status e as datas de início e fim da procuração.",
+      "dependencias": [
+        "certificado_conferencia"
+      ]
+    },
+    {
       "id": "empregador_web_cadastrar_gestor",
       "numero": "4.1",
       "titulo": "Empregador Web - cadastrar gestor",
@@ -1354,21 +1421,31 @@ window.FLUXOS_PESQUISA = [
   {
     "titulo": "Agência Net: procuração SEFAZ-DF",
     "texto": "    Central de processos  Agência Net: procuração SEFAZ-DF  Conceder poderes fiscais pelo portal Agência Net quando o cliente pertence ao Distrito Federal.       3.3 · Procurações  Agência Net / SEFAZ-DF   Fluxo principal    Aplicabilidade  Confirmar cliente do DF  Verifique se o cliente é do Distrito Federal e se há CF/DF correspondente ao CNPJ.   →   Acesso  Entrar no portal Agência Net  Use o certificado digital do cliente e abra “Serviços” → “Procuração Eletrônica” → “Cadastrar Procuração Eletrônica”.   →   Tipo  Selecionar Para terceiros  Escolha “Para terceiros”, informe o CF/DF do cliente e clique em “Consultar”.    ↓    Procuradora  Preencher os dados da IZZI  Confira CNPJ, CRC, razão social e endereço na ficha atual. Informe o telefone do cliente ou da IZZI.   →   Poderes  Selecionar os poderes aprovados  O POP orienta selecionar todos os poderes; confira a autorização aplicável antes de avançar.   →   Validade  Conferir a opção Indeterminada  Selecione “Indeterminada” apenas se estiver disponível e autorizada. Revise e salve no portal.    ↓   Conclusão  Baixar e arquivar  Imprima ou baixe a procuração, renomeie com o nome do cliente e salve na pasta SEFAZ.     Se o cadastro não puder avançar    O cliente é do DF e possui CF/DF localizável?  Confirme o CNPJ na consulta de CF/DF antes de preencher o portal.   →    CF/DF encontrado  Siga o fluxo principal e confira os dados antes de salvar.    Cliente do DF sem CF/DF na consulta  Registre a ausência na Jornada do Cliente e informe os responsáveis para orientação.    Cliente fora do DF  Este POP não se aplica. Consulte a orientação do ente competente.       Pontos de conferência   Atenção:  Para empresas de fora do Distrito Federal, não é necessário emitir procuração SEFAZ-DF.   Procuração gerada e arquivada para cliente do DF.  Material de consulta operacional da IZZI. Consulte a etapa 3.3 na Central de POPs para o procedimento detalhado e as fontes.    ",
+    "etapa": "procuracao_sefaz",
     "url": "fluxogramas/3.3-fluxograma-agencia-net-sefaz-df.html"
   },
   {
     "titulo": "Conectividade Social ICP V2",
     "texto": "    Central de processos  Conectividade Social ICP V2  Registrar certificado quando necessário e criar procuração para a equipe de DP.       3.4 · Procurações  Conectividade Social ICP V2   Fluxo principal    Início  Entrar no portal da CAIXA  Acesse “Conectividade Social ICP V2” com o certificado digital da empresa.   →   Registro  Verificar o certificado  Em “Registro” → “Registrar Certificado”, confira se o certificado da empresa já está registrado.   →   Se necessário  Registrar como Empresa  Selecione o perfil “Empresa”, aceite o contrato, baixe e arquive o comprovante de registro.    ↓    Outorga  Abrir Procuração → Outorgar  Inicie nova sessão quando necessário e confira os dados da empresa outorgante.   →   IZZI  Informar o CNPJ da procuradora  Selecione CNPJ e informe 30.182.037/0001-49; confira os dados carregados.   →   Serviços  Conferir serviços autorizados  Adicione os serviços aprovados, revise “Serviços Selecionados” e avance.    ↓   Conclusão  Confirmar e arquivar  Aceite o termo, confirme as empresas, baixe a procuração e atualize os controles.     Verificação do certificado    O portal informa que o certificado já está registrado?  Confira a mensagem antes de repetir o registro.   →    Sim: registro existente  Não registre novamente; vá direto a “Procuração” → “Outorgar”.    Não: registro pendente  Conclua o registro, baixe o contrato e depois siga para a outorga.       Pontos de conferência   Atenção:  O POP indica “Adicionar todos”; confira os serviços autorizados antes de confirmar.   Atenção:  O PDF orienta arquivar na pasta Receita Federal (RFB). Confirme se esse caminho continua vigente.   Procuração concluída, baixada e arquivada; confirmação registrada.  Material de consulta operacional da IZZI. Consulte a etapa 3.4 na Central de POPs para o procedimento detalhado e as fontes.    ",
+    "etapa": "procuracao_conectividade",
     "url": "fluxogramas/3.4-fluxograma-conectividade-social-icp-v2.html"
   },
   {
     "titulo": "e-CAC: procuração RFB",
     "texto": "\r\n \r\n   Central de processos  e-CAC: procuração RFB  Fluxo para cadastrar a autorização da IZZI e concluir o aceite com o certificado digital da empresa.    \r\n   3.1 · Procurações  e-CAC · gov.br · Assinador Serpro   Fluxo principal \r\n \r\n  Início  Acessar o e-CAC  Abra uma janela anônima e entre com o certificado digital do cliente.   → \r\n  Navegação  Minhas Autorizações de Acesso  Acesse “Autorizações de Acesso (Procurações)” e depois “Minhas Autorizações de Acesso”. Entre com gov.br se o portal solicitar.   → \r\n  Nova autorização  Iniciar cadastro da IZZI  Clique em “Nova Autorização” e informe o CNPJ 30.182.037/0001-49 como pessoa autorizada.  \r\n \r\n ↓ \r\n \r\n  Validade  Definir o prazo de 5 anos  Para a IZZI, usar cinco anos e a data final um dia antes da data correspondente, conforme a orientação operacional recebida.   → \r\n  Serviços  Autorizar todos os serviços  Na aba “Serviços”, selecionar “Todos” para a IZZI e avançar.   → \r\n  Assinatura  Assinar com o certificado do cliente  Revise os dados, clique em “Assinar” e selecione o certificado digital do cliente. Confirme a mensagem “Autorização registrada com sucesso!”.  \r\n \r\n ↓   Aceite pela IZZI  Entrar com o certificado da IZZI e validar  Abra uma nova sessão do e-CAC com o certificado da IZZI. Em “Minhas Autorizações de Acesso” → “Recebidas”, localize a procuração do cliente e clique em “Validar” → “Confirmar”. Depois, visualize e salve o PDF.  \r\n \r\n  Se já existir uma autorização vigente    O portal informa que já existe uma autorização vigente?  Cancelar o novo cadastro e conferir a lista de autorizações.   →    IZZI na lista, validade de 5 anos  Conferir o nome, os poderes e o vencimento. Na sessão da IZZI, verificar em “Recebidas” se a autorização foi validada antes de encerrar.    IZZI na lista, prazo menor que 5 anos  Excluir pela lixeira e repetir o fluxo para cadastrar novamente com a validade orientada.    Não encontrou ou não conseguiu confirmar  Não presumir que o aceite está concluído. Conferir os dados e encaminhar a divergência para validação interna.     \r\n  Resumo de execução  \r\n  1   Preparar os certificados  Certificado do cliente para criar a autorização; certificado da IZZI para o aceite.   \r\n  2   Criar a autorização no e-CAC  Entrar em “Minhas Autorizações”, iniciar uma nova autorização e informar o CNPJ da IZZI.   \r\n  3   Configurar validade e serviços  Aplicar a validade de cinco anos com ajuste de um dia e selecionar todos os serviços.   \r\n  4   Assinar e confirmar  Assinar a criação com o certificado do cliente. Depois, acessar o e-CAC com o certificado da IZZI e validar a procuração em “Recebidas”.   \r\n   Antes de concluir:  confirme em “Recebidas” que a procuração está validada pela IZZI e que o prazo está correto. Uma autorização já vigente pode exigir apenas conferência, sem novo cadastro.  \r\n Concluído quando a autorização estiver registrada, validada pela IZZI e com o PDF salvo. \r\n Material de consulta operacional da IZZI. O conteúdo do fluxo foi organizado a partir das instruções fornecidas para este processo. \r\n \r\n \r\n \r\n",
+    "etapa": "procuracao_rfb",
     "url": "fluxogramas/3.1-fluxograma-ecac-procuracao-rfb.html"
   },
   {
     "titulo": "SPE: procuração DET/FGTS",
     "texto": "    Central de processos  SPE: procuração DET/FGTS  Criar e assinar a procuração trabalhista, incluindo os poderes previstos.       3.2 · Procurações  SPE / gov.br / Assinador Serpro   Fluxo principal    Início  Acessar o SPE  Abra o Sistema de Procurações Eletrônicas e entre com o certificado digital do cliente.   →   Perfil  Confirmar Meu Perfil  Em “Definir Perfil”, selecione “Meu Perfil” e confirme.   →   Nova procuração  Informar os dados da IZZI  Clique em “Criar Procuração”, confira o e-mail do cliente e informe o CNPJ 30.182.037/0001-49 e o e-mail do DP.    ↓    Poderes  Selecionar DET, FGTS e processo trabalhista  Inclua os poderes autorizados. No FGTS Digital, confira Bloqueio e Estorno, Gestão do Histórico e Parcelamento.   →   Validade  Definir a data final  Use a regra de validade confirmada internamente. O PDF indica cinco anos; o rascunho menciona ajuste de um dia.   →   Assinatura  Revisar e assinar  Avance, revise os dados e assine com o certificado correto no Assinador Serpro.    ↓   Conclusão  Baixar e conferir a procuração  Confirme o cadastro no portal, baixe o documento, renomeie, arquive e atualize os controles.     Se a assinatura não prosseguir    O Assinador Serpro apresenta erro de integração?  Interrompa a assinatura e confira a configuração do assinador oficial.   →    Aviso de conexão insegura  Não aceite a exceção local 127.0.0.1 sem validação técnica. O procedimento antigo contém essa instrução.    Assinador autorizado  Volte ao SPE, conclua a assinatura e confirme o documento gerado.       Pontos de conferência   Atenção:  Validade: cinco anos no PDF; cinco anos menos um dia no rascunho. Confirmar a regra antes de preencher.   Atenção:  Poderes: conferir o escopo autorizado para o cliente e os três itens do FGTS Digital.   Procuração assinada, conferida e salva, com status atualizado.  Material de consulta operacional da IZZI. Consulte a etapa 3.2 na Central de POPs para o procedimento detalhado e as fontes.    ",
+    "etapa": "procuracao_det",
     "url": "fluxogramas/3.2-fluxograma-spe-procuracao-det-fgts.html"
+  },
+  {
+    "etapa": "procuracao_fapweb",
+    "titulo": "FapWeb - procuração eletrônica",
+    "texto": "FAP Web · Fator Acidentário de Prevenção · Vincular e-CNPJ · Concessão de acesso · CNPJ raiz do outorgante e do outorgado · Vigência de cinco anos · Planilha FapWeb",
+    "url": "fluxogramas/3.5-fluxograma-fapweb.html"
   }
 ];

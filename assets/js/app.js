@@ -15,6 +15,8 @@ capa.addEventListener('cancel', event => event.preventDefault());
 const dados_operacionais = window.DADOS_OPERACIONAIS;
 const etapas = dados_operacionais.etapas;
 const fontes = dados_operacionais.fontes;
+const fluxosPesquisa = window.FLUXOS_PESQUISA;
+const fluxosPorEtapa = new Map(fluxosPesquisa.map(fluxo => [fluxo.etapa, fluxo.url]));
 
 // Armazena o termo de busca digitado em cada aba de fase
 const filtros = Object.create(null);
@@ -243,6 +245,9 @@ async function copiar_procuradora(botao) {
  */
 function renderizar_passo(passo) {
   if (typeof passo === 'string') return `<li>${escapar_html(passo)}</li>`;
+  if (passo.url) {
+    return `<li>${escapar_html(passo.instrucao)} <a href="${escapar_html(passo.url)}" target="_blank" rel="noopener noreferrer">${escapar_html(passo.rotulo)} ↗</a></li>`;
+  }
   if (passo.critico) return `<li>${escapar_html(passo.instrucao)} <small title="Seguir exatamente a sequência e as opções indicadas." style="color: #9a6700; font-weight: 600; white-space: nowrap;">• Atenção</small></li>`;
 
   if (passo.pdfs?.length || passo.pdf) {
@@ -277,6 +282,10 @@ function renderizar_passo(passo) {
 }
 
 function renderizar_etapa(etapa) {
+  const fluxograma = fluxosPorEtapa.get(etapa.id);
+  const linksSistema = etapa.url_documentada
+    ? [{ url: etapa.url_documentada, rotulo: etapa.rotulo_link || 'Acessar' }]
+    : etapa.passos.filter(passo => passo.url);
   const fontes_referencias = etapa.fontes.map(id => {
     const f = mapa_fontes.get(id);
     return `<a class="fonte_link" href="#fonte_${escapar_html(id)}" data-fonte="${escapar_html(id)}" title="Consultar o POP e seu PDF original">${escapar_html(f.titulo)}</a>`;
@@ -319,26 +328,17 @@ function renderizar_etapa(etapa) {
     + `<div>`
     + `<div class="campo"><span class="rotulo">Objetivo / resultado esperado</span><p>${escapar_html(etapa.objetivo || etapa.resumo)}</p></div>`
     + `${renderizar_campo('Pré-requisitos', etapa.pre)}`
-    + `${({
-      procuracao_rfb: 'fluxogramas/3.1-fluxograma-ecac-procuracao-rfb.html',
-      procuracao_det: 'fluxogramas/3.2-fluxograma-spe-procuracao-det-fgts.html',
-      procuracao_sefaz: 'fluxogramas/3.3-fluxograma-agencia-net-sefaz-df.html',
-      procuracao_conectividade: 'fluxogramas/3.4-fluxograma-conectividade-social-icp-v2.html'
-    })[etapa.id]
-      ? `<a class="atalho_fluxograma" href="${({
-        procuracao_rfb: 'fluxogramas/3.1-fluxograma-ecac-procuracao-rfb.html',
-        procuracao_det: 'fluxogramas/3.2-fluxograma-spe-procuracao-det-fgts.html',
-        procuracao_sefaz: 'fluxogramas/3.3-fluxograma-agencia-net-sefaz-df.html',
-        procuracao_conectividade: 'fluxogramas/3.4-fluxograma-conectividade-social-icp-v2.html'
-      })[etapa.id]}" target="_blank" rel="noopener noreferrer" aria-label="Abrir fluxograma em nova aba"><span class="icone" aria-hidden="true">▧</span><strong>Ver fluxograma ↗</strong><small>Consulte o fluxo completo deste procedimento.</small></a>`
+    + `${fluxograma
+      ? `<a class="atalho_fluxograma" href="${escapar_html(fluxograma)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir fluxograma em nova aba"><span class="icone" aria-hidden="true">▧</span><strong>Ver fluxograma ↗</strong><small>Consulte o fluxo completo deste procedimento.</small></a>`
       : ''}`
     + `${etapa.id === "procuracao_sefaz" ? passos : ""}`
     + `</div>`
     + `<div>`
-    + `<div class="campo"><span class="rotulo">Sistema ou ferramenta</span><p>${escapar_html(etapa.sistema)}</p>${etapa.url_documentada
-      ? `<p style="margin-top:8px"><a href="${escapar_html(etapa.url_documentada)}" target="_blank" rel="noopener noreferrer">${escapar_html(etapa.rotulo_link || 'Acessar')} ↗</a><br><small style="color:var(--muted)"></small></p>`
-      : ''
-    }</div>`
+    + `<div class="campo"><span class="rotulo">Sistema ou ferramenta</span><p>${escapar_html(etapa.sistema)}</p>${linksSistema.map(({ url, rotulo }) =>
+      `<p style="margin-top:8px"><a href="${escapar_html(url)}" target="_blank" rel="noopener noreferrer">${escapar_html(rotulo)} ↗</a></p>`
+    ).join('')}</div>`
+    + renderizar_campo('Responsáveis', etapa.responsaveis || [])
+    + renderizar_campo('Ferramentas utilizadas', etapa.ferramentas || [])
     + `<div class="campo"><span class="rotulo">Identificação operacional</span><p>${etapa.grupo === 'empregador' ? '' : escapar_html(etapa.numero) + ' · '}${escapar_html(nomes_grupos[etapa.grupo])}</p></div>`
     + `${etapa.id === "procuracao_sefaz" ? quadro_procuradora() : ""}`
     + `</div>`
@@ -391,8 +391,6 @@ function preencher_etapas() {
   });
 }
 
-// Conteúdo textual dos 4 fluxogramas externos para indexação na Pesquisa Global
-const fluxosPesquisa = window.FLUXOS_PESQUISA;
 
 // Índice geral da pesquisa e cache por etapa
 const indice = [];
@@ -481,7 +479,7 @@ function atualizar_resultados(grupo) {
         const item = entrada(
           rotulo_etapa(e),
           '',
-          [...(e.pre || []), ...e.passos.map(p => typeof p === 'string' ? p : [p.instrucao, ...(p.itens || [])].join(' '))].join(' '),
+          [...(e.pre || []), ...(e.responsaveis || []), ...(e.ferramentas || []), ...e.passos.map(p => typeof p === 'string' ? p : [p.instrucao, ...(p.itens || [])].join(' '))].join(' '),
           { etapa: e.id }
         );
         item.secao = nomes_grupos[grupo];

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>IZZI | Fluxograma FapWeb</title>
+    <link rel="stylesheet" href="../assets/css/fluxograma.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/img/izzi-guia.svg">
+  </head>
+  <body>
+    <main class="main">
+      <nav class="barra_topo" aria-label="Navegação do fluxograma">
+        <a class="btn_acao" href="../index.html#procuracao_fapweb">← Voltar para a etapa 3.5 na Central</a>
+        <button type="button" class="btn_acao" onclick="window.print()">Imprimir / Salvar PDF</button>
+      </nav>
+      <header class="topo">
+        <div>
+          <span class="sobretitulo">Central de processos</span>
+          <h1>Procuração no FapWeb</h1>
+          <p>Vincular a empresa no gov.br e conceder à IZZI acesso ao FAP do cliente.</p>
+        </div>
+        <img class="marca" src="../assets/img/izzi-logo.png" alt="IZZI Inteligência Tributária">
+      </header>
+      <section class="cartao">
+        <div class="meta">
+          <span class="pill">3.5 · Procurações</span>
+          <span class="pill">FapWeb</span>
+        </div>
+        <h2 class="subtitulo">Fluxo principal</h2>
+        <div class="fluxo_container">
+          <div class="flow">
+            <div class="node start">
+              <span class="tag">Início</span>
+              <strong>Conferir o certificado</strong>
+              <p>Baixe o certificado digital do cliente. Confira o CNPJ e a validade.</p>
+            </div>
+            <div class="arrow" aria-hidden="true">
+              →
+            </div>
+            <div class="node">
+              <span class="tag">gov.br</span>
+              <strong>Acessar o Empresas gov.br</strong>
+              <p>Em janela anônima, abra <a href="https://empresas.acesso.gov.br/" target="_blank" rel="noopener noreferrer">Vincular e-CNPJ</a> e entre com o certificado do cliente.</p>
+            </div>
+            <div class="arrow" aria-hidden="true">
+              →
+            </div>
+            <div class="node">
+              <span class="tag">Vínculo</span>
+              <strong>Vincular a empresa</strong>
+              <p>Selecione “Vincular empresa do e-CNPJ”, confira o CNPJ e clique em “Vincular”.</p>
+            </div>
+          </div>
+          <div class="arrow_down" aria-hidden="true">
+            ↓
+          </div>
+          <div class="flow">
+            <div class="node">
+              <span class="tag">FapWeb</span>
+              <strong>Entrar com gov.br</strong>
+              <p>Em outra guia anônima, abra a <a href="https://www.gov.br/previdencia/pt-br/assuntos/previdencia-social/saude-e-seguranca-do-trabalhador/fap" target="_blank" rel="noopener noreferrer">página do FAP</a>. Clique em “Acesse o FAP” e entre pelo gov.br com o certificado do cliente.</p>
+            </div>
+            <div class="arrow" aria-hidden="true">
+              →
+            </div>
+            <div class="node">
+              <span class="tag">Procuração</span>
+              <strong>Conceder acesso</strong>
+              <p>Em “Procurações Eletrônicas”, clique em “+ Incluir procuração”. Selecione “Concessão de acesso”.</p>
+            </div>
+            <div class="arrow" aria-hidden="true">
+              →
+            </div>
+            <div class="node">
+              <span class="tag">CNPJs</span>
+              <strong>Identificar as empresas</strong>
+              <p>Em “Outorgante”, selecione o cliente vinculado. Em “Outorgado”, informe a raiz do CNPJ da IZZI (30182037).</p>
+            </div>
+          </div>
+          <div class="arrow_down" aria-hidden="true">
+            ↓
+          </div>
+          <div class="node end">
+            <span class="tag">Conclusão</span>
+            <strong>Definir a vigência e salvar</strong>
+            <p>Informe a data de hoje como início e a data correspondente daqui a cinco anos como fim. Revise, clique em “Salvar” e confira a procuração na lista.</p>
+          </div>
+        </div>
+      </section>
+      <section class="cartao">
+        <h2 class="subtitulo">Conferência do vínculo</h2>
+        <div class="branch">
+          <div class="decision">
+            <strong>A empresa aparece em “CNPJ Raiz do Outorgante”?</strong>
+            <p>Compare a raiz exibida com o CNPJ do cliente.</p>
+          </div>
+          <div class="arrow" aria-hidden="true">
+            →
+          </div>
+          <div class="routes">
+            <div class="route ok">
+              <b>Sim — continuar</b>
+              <p>Selecione a empresa e preencha os dados da IZZI.</p>
+            </div>
+            <div class="route warn">
+              <b>Não — conferir o vínculo</b>
+              <p>Confira o certificado e o vínculo no gov.br. Se o erro persistir, registre a pendência na planilha “FapWeb”.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="cartao">
+        <h2 class="subtitulo">Pontos de conferência</h2>
+        <div class="note">
+          <strong>Atenção:</strong>
+          Se a empresa já estiver vinculada, confira o CNPJ e siga para o FapWeb.
+        </div>
+        <div class="note">
+          <strong>Atenção:</strong>
+          O cliente concede o acesso e a IZZI recebe a autorização. Confira os dois CNPJs antes de salvar.
+        </div>
+      </section>
+      <div class="endbar">
+        Após confirmar a procuração, registre o status e a vigência na planilha “FapWeb”.
+      </div>
+      <footer class="foot">Material de consulta operacional da IZZI. Consulte a etapa 3.5 na Central de POPs para o procedimento detalhado e as fontes.</footer>
+    </main>
+  </body>
+</html>

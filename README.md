@@ -10,6 +10,7 @@ Projeto de páginas HTML para consulta interativa de Procedimentos Operacionais 
   - `3.2-fluxograma-spe-procuracao-det-fgts.html`
   - `3.3-fluxograma-agencia-net-sefaz-df.html`
   - `3.4-fluxograma-conectividade-social-icp-v2.html`
+  - `3.5-fluxograma-fapweb.html`
 - `assets/css/styles.css` — estilos da aplicação.
 - `assets/js/dados.js` — base de dados das etapas, fontes documentais, pendências e fluxogramas.
 - `assets/js/app.js` — lógica de renderização, filtros, busca e ações da interface.
